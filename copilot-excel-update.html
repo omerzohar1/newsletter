@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>כפתור ה-Copilot נעלם מהאקסל? | גבאי AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gabay-plum: #462B40;
+    --gabay-orange: #F26724;
+    --gabay-terracotta: #CC6D3F;
+    --gabay-light: #F0EFEC;
+    --gabay-gold: #CAA06D;
+    --gabay-white: #FFFFFF;
+    --bg: var(--gabay-light);
+    --surface: var(--gabay-white);
+    --text: var(--gabay-plum);
+    --text-muted: rgba(70, 43, 64, 0.68);
+    --border: rgba(70, 43, 64, 0.14);
+    --soft: rgba(70, 43, 64, 0.05);
+    --orange-soft: rgba(242, 103, 36, 0.08);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Simpler Wide", "Simpler", "Assistant", "Heebo", sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 18px 48px; }
+  .en { font-family: "Ploni ML", "Montserrat", "Assistant", sans-serif; letter-spacing: .04em; }
+  bdi, .ltr { direction: ltr; unicode-bidi: isolate; }
+
+  /* ===== Header ===== */
+  .hero {
+    background: var(--gabay-plum);
+    color: var(--gabay-white);
+    border-radius: 0 0 18px 18px;
+    padding: 36px 28px 40px;
+    margin: 0 -18px 0;
+  }
+  .brand { display: flex; align-items: center; gap: 14px; color: var(--gabay-gold); }
+  .brand .mono { width: 26px; height: auto; }
+  .brand .word { width: 104px; height: auto; }
+  .tag {
+    display: inline-block;
+    margin-top: 26px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gabay-gold);
+    border: 1px solid rgba(202, 160, 109, 0.5);
+    border-radius: 999px;
+    padding: 4px 14px;
+  }
+  .kicker { margin: 14px 0 6px; font-size: 15px; color: rgba(255,255,255,.75); font-weight: 600; }
+  h1 {
+    margin: 0;
+    font-size: clamp(28px, 6vw, 40px);
+    line-height: 1.2;
+    font-weight: 800;
+  }
+  h1 .accent { color: var(--gabay-orange); }
+  .lead {
+    margin: 18px 0 0;
+    font-size: 18px;
+    color: rgba(255,255,255,.88);
+  }
+  .lead strong { color: var(--gabay-white); }
+
+  /* ===== Sections ===== */
+  section { margin-top: 40px; }
+  .label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    color: var(--gabay-terracotta);
+    margin-bottom: 4px;
+  }
+  h2 {
+    margin: 0 0 14px;
+    font-size: 25px;
+    line-height: 1.3;
+    font-weight: 800;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  p { margin: 0 0 12px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 22px;
+  }
+
+  /* why */
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+  .why-grid .card h3 { margin: 0 0 6px; font-size: 17px; font-weight: 800; }
+  .why-grid .card p { margin: 0; font-size: 15.5px; color: var(--text-muted); }
+
+  /* steps */
+  .step { position: relative; margin-bottom: 16px; padding-top: 22px; }
+  .step-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .step-num {
+    flex: 0 0 auto;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--gabay-white);
+    background: var(--gabay-plum);
+    border-radius: 8px;
+    padding: 4px 10px;
+    white-space: nowrap;
+  }
+  .step h3 { margin: 0; font-size: 19.5px; font-weight: 800; line-height: 1.35; }
+  .step-icon { font-size: 22px; margin-inline-start: auto; }
+  .how-title { font-weight: 800; margin: 14px 0 6px; font-size: 16px; }
+  ol.how, ul.how { margin: 0 0 6px; padding-inline-start: 22px; }
+  ol.how li, ul.how li { margin-bottom: 7px; }
+  .ui {
+    display: inline-block;
+    background: var(--soft);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0 7px;
+    font-weight: 700;
+    font-size: .94em;
+    white-space: nowrap;
+  }
+  .path {
+    display: block;
+    direction: ltr;
+    text-align: left;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 13.5px;
+    background: var(--soft);
+    border-radius: 6px;
+    padding: 6px 10px;
+    margin: 6px 0;
+    overflow-wrap: anywhere;
+  }
+  .verdict { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0 4px; }
+  .verdict div { border-radius: 10px; padding: 12px 14px; font-size: 15px; }
+  .ok { background: rgba(46, 125, 80, 0.08); border: 1px solid rgba(46, 125, 80, 0.25); }
+  .bad { background: var(--orange-soft); border: 1px solid rgba(242, 103, 36, 0.3); }
+  .verdict b { display: block; margin-bottom: 4px; }
+  .note {
+    margin-top: 12px;
+    background: var(--orange-soft);
+    border-inline-start: 4px solid var(--gabay-orange);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 15.5px;
+  }
+  .note.tip { background: rgba(202, 160, 109, 0.12); border-inline-start-color: var(--gabay-gold); }
+
+  /* diagnosis cards */
+  .diag { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .diag .card { padding: 16px 18px; }
+  .diag .sym { font-size: 14px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
+  .diag .res { font-weight: 800; font-size: 16.5px; margin-bottom: 4px; }
+  .diag .go { font-size: 14.5px; color: var(--gabay-terracotta); font-weight: 700; }
+
+  /* mistakes */
+  .mistake { display: flex; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .mistake:last-child { border-bottom: none; }
+  .mistake .x { font-size: 20px; line-height: 1.4; }
+  .mistake h3 { margin: 0 0 2px; font-size: 16.5px; font-weight: 800; }
+  .mistake p { margin: 0; font-size: 15.5px; color: var(--text-muted); }
+
+  /* checklist */
+  .checklist {
+    background: var(--gabay-plum);
+    color: var(--gabay-white);
+    border-radius: 14px;
+    padding: 26px 26px 18px;
+  }
+  .checklist h2 { color: var(--gabay-white); border-bottom-color: rgba(255,255,255,.15); }
+  .checklist .label { color: var(--gabay-gold); }
+  .checklist ul { list-style: none; margin: 0; padding: 0; }
+  .checklist li {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 10px;
+    padding: 11px 14px;
+    margin-bottom: 9px;
+    font-size: 16px;
+  }
+
+  /* tips */
+  .tips { display: grid; gap: 10px; }
+  .tips .card { display: flex; gap: 12px; padding: 14px 18px; align-items: flex-start; }
+  .tips .card span.i { font-size: 20px; line-height: 1.5; }
+  .tips .card p { margin: 0; }
+
+  /* footer */
+  footer {
+    margin-top: 44px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 26px 24px;
+    text-align: center;
+  }
+  footer h2 { border: none; padding: 0; margin-bottom: 6px; font-size: 22px; }
+  .team { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 16px 0 20px; }
+  .member {
+    background: var(--gabay-light);
+    border-radius: 10px;
+    padding: 10px 16px;
+    min-width: 170px;
+    font-size: 15px;
+  }
+  .member b { display: block; font-size: 16px; }
+  .member a { color: var(--gabay-terracotta); text-decoration: none; }
+  .cta {
+    display: inline-block;
+    background: var(--gabay-orange);
+    color: var(--gabay-white);
+    text-decoration: none;
+    font-weight: 800;
+    border-radius: 999px;
+    padding: 12px 28px;
+    font-size: 16px;
+  }
+  .sign { margin-top: 24px; color: var(--gabay-plum); opacity: .55; font-size: 12px; letter-spacing: .14em; }
+  .placeholder { background: #fff3cd; border-radius: 4px; padding: 0 4px; font-weight: 700; }
+
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    .hero { padding: 28px 22px 32px; }
+    .why-grid, .verdict, .diag { grid-template-columns: 1fr; }
+    .card { padding: 18px; }
+    .step-icon { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 1. Header & brand -->
+  <header class="hero">
+    <div class="brand" aria-label="קבוצת גבאי">
+      <svg class="mono" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 251 520" fill="currentColor" aria-hidden="true"><path d="M 0.1 395.7 C 2.4 458.8 55 516.8 118.8 519.8 C 192.4 523.4 249.6 468.5 251 394.9 L 251 107.7 C 249.8 73.1 240.4 46.1 212.1 25.3 C 187.6 7.3 157.5 0.3 127.4 0 C 119.5 -0.1 111.1 0.1 103.2 1 C 47.6 7.5 3.6 53.5 0.5 109.8 C 0.2 195.3 0.8 280.7 0.5 366.1 C 0.5 375.9 -0.3 385.8 0.1 395.7 Z M 19.1 236.2 C 45.6 237.8 83.8 228.5 97.3 258.9 C 102.3 270.1 102 284.6 96.3 295.6 C 89.1 309.7 76.5 314.8 62.3 316.5 C 62 316.5 61.6 316.4 61.2 316.4 L 17.9 316.4 L 17.9 236.7 L 19.1 236.1 Z M 17.9 219.1 L 17.9 180.6 C 21 185 23.9 189.7 27.5 193.9 C 34.5 202.4 43.9 209.8 53.5 215.2 C 55.7 216.5 58.6 217.3 60.4 219.1 L 17.9 219.1 Z M 59.3 334.3 C 61.8 334.3 64.2 334.4 66.3 334.6 C 85.7 337.1 100.7 353.8 100.7 374 C 100.7 395.8 83 413.7 61.2 413.7 L 19.6 413.7 C 18.4 408.3 17.7 402.9 17.5 397.4 L 17.9 334.5 L 49.4 334.3 L 59.3 334.3 Z M 151.6 500.2 C 126.2 505.7 100.2 502.7 77.2 490.3 C 54.6 478 35.4 456.3 25.2 431.5 L 61.2 431.5 C 83.5 431.5 102.9 418.6 112.3 399.8 C 114.3 410.1 117.6 420.2 126.3 430 C 135.2 440.2 151 445.3 151.7 460.5 Z M 160 435.7 C 157.4 434 155.4 431.8 153 429.9 C 144.6 423.2 137.9 419.3 132.9 409.1 C 131.2 405.6 128.5 397.3 128.6 393.5 C 128.6 391.9 131.5 390.5 132.7 389.4 C 151.8 371.6 146.4 347 147.5 323.5 L 148 323.2 C 164.9 323.4 181.8 322.8 198.7 323.1 C 199.4 323.1 200 323.4 200.7 323.4 C 201.5 323.5 202.6 322.7 203.5 323.3 L 203.8 355.4 C 203.2 366.7 203.7 377.7 200.1 388.7 C 193.2 409.6 172.4 418.9 160 435.7 Z M 203.8 306 L 147.4 306 C 147.3 287.5 145.5 271.6 153.2 253.2 C 160.4 236 192 235.2 199.1 253.1 C 205.5 269.2 203.8 288.1 203.8 306 Z M 227.5 431.2 C 218.2 459.7 196 483.6 168.1 494.5 C 168.2 484.4 167.5 474.1 167.9 464 C 169.1 439.9 192.6 430.5 206.1 413.3 C 212.7 404.8 216.8 394.6 218.7 384.1 L 234 384.1 C 234 400 232.4 416 227.5 431.2 Z M 234 366.8 L 233.4 367.3 L 221 367.3 C 219.8 366.2 220.8 364.6 220.8 363.2 C 221.4 345 220.9 326.5 220.8 308.3 C 220.7 279.3 226.5 223.2 175.6 223.2 C 138.4 223.2 130.3 260 130.3 278.4 C 130.3 302.6 133.1 327.8 130.3 351.8 C 128.4 368.9 123.8 374 118.6 377.4 C 118.5 377.5 118.4 377.6 118.4 377.5 C 118.4 376.3 118.5 375.2 118.5 374 C 118.5 356.4 110.6 340.7 98.3 330.2 C 96.4 328.3 94.3 326.6 91.7 325.1 C 121.2 307.1 126.9 263.2 103.9 237.6 L 93.1 227.9 L 93.7 226.9 C 100 225.8 106.1 225.3 112.2 223.4 C 132 217.4 144.9 204.5 150.8 184.6 C 156.2 166.5 154.1 147.6 154.5 128.9 L 233.4 128.9 L 234 129.5 L 234 366.8 Z M 199.9 45 C 227.8 50.5 234 87.7 233.6 111.5 L 154.5 111.5 C 154.7 97.5 153.4 82.6 158 69.2 C 164.2 51.2 181.2 41.3 199.9 45 Z M 48.4 44.6 C 74.4 20.6 108.6 13.4 143.2 17.4 C 156 18.9 169.6 22.2 181.1 27.9 C 169.7 30.9 159.2 36.9 151.6 46.1 C 142 57.7 138.1 73.1 137.4 88.1 C 136.4 112.1 138.7 137.2 137.5 161.2 C 136.8 173.6 132.9 191 122.5 198.9 C 122.2 199.2 122.1 199.6 121.5 199.5 L 121.5 116.6 C 121.5 114.2 117 110.6 114.5 110.4 C 103.6 111.1 91.6 109.4 80.8 110.4 C 74.8 110.9 70.7 116.6 73.2 122.4 C 74.1 124.7 77.7 127.5 80.1 127.5 L 103.9 127.5 L 104.4 128 L 104.4 207.1 L 103.9 207.6 C 75.6 212.7 47.8 196.1 33.1 172.6 C 8.3 132.7 13.5 76.9 48.4 44.6 Z M 48.4 44.6 "/></svg>
+      <svg class="word" xmlns="http://www.w3.org/2000/svg" viewBox="55.3 85.1 969.2 251.5" fill="currentColor" aria-hidden="true"><path d="M 122.2 85.1 C 84.7 85.1 55.3 116.2 55.3 156 L 55.3 266.1 C 55.3 305.6 84.7 336.6 122.2 336.6 C 159.7 336.6 189.4 305.6 189.4 266.1 L 189.4 222.7 L 118.8 222.7 L 118.8 253.8 L 159.6 253.8 L 159.6 266.2 C 159.6 287.9 142.8 305.5 122.2 305.5 C 112.2 305.5 103.4 301.7 95.9 294.3 C 88.7 286.3 85.1 276.8 85.1 266.2 L 85.1 156 C 85.1 134.1 101.7 116.2 122.1 116.2 C 142.5 116.2 159.6 134.4 159.6 156 L 159.6 159.4 L 189.4 159.4 L 189.4 156 C 189.4 116.9 159.3 85.1 122.2 85.1 M 330.8 85.1 C 293.3 85.1 263.9 116.2 263.9 156 L 263.9 336.6 L 293.8 336.6 L 293.8 253.8 L 368.3 253.8 L 368.3 336.6 L 398.1 336.6 L 398.1 156 C 398.1 116.9 367.9 85.1 330.8 85.1 M 330.8 116.2 C 351.1 116.2 368.2 134.5 368.2 156 L 368.2 222.7 L 293.7 222.7 L 293.7 156 C 293.7 134.1 310.3 116.2 330.8 116.2 Z M 330.8 116.2 M 748.1 85.1 C 710.6 85.1 681.3 116.2 681.3 156 L 681.3 336.6 L 711.1 336.6 L 711.1 253.8 L 785.6 253.8 L 785.6 336.6 L 815.4 336.6 L 815.4 156 C 815.4 116.9 785.2 85.1 748.1 85.1 M 748.1 116.2 C 768.5 116.2 785.6 134.5 785.6 156 L 785.6 222.7 L 711.1 222.7 L 711.1 156 C 711.1 134.1 727.7 116.2 748.1 116.2 Z M 748.1 116.2 M 606.7 156 C 606.7 116.9 576.6 85.1 539.5 85.1 L 472.6 85.1 L 472.6 336.6 L 539.5 336.6 C 577.2 336.6 606.7 305.6 606.7 266.1 C 606.7 244.4 597.7 224.6 581.7 211.1 C 597.7 197.5 606.7 177.7 606.7 156 M 539.5 195.3 L 502.4 195.3 L 502.4 116.2 L 539.5 116.2 C 559.8 116.2 576.9 134.5 576.9 156 C 576.9 177.6 560.1 195.3 539.5 195.3 Z M 539.5 305.5 L 502.4 305.5 L 502.4 226.4 L 539.5 226.4 C 559.8 226.4 576.9 244.6 576.9 266.2 C 576.9 287.7 560.1 305.5 539.5 305.5 Z M 539.5 305.5 M 1024.5 85.6 L 994.8 85.6 L 994.8 153.1 C 993.7 169.9 985.1 178.7 975.1 188.8 C 969 195 962.7 201.3 958 209.9 C 955.4 205.2 952.2 200.6 948.4 196.4 C 946.1 193.8 943.5 191.4 941 189 C 937.5 185.8 934.3 182.8 931.6 179.3 C 925 170.5 921.6 161 921.1 149.4 L 921.1 85.6 L 891.8 85.6 L 891.8 156.6 C 893 170.3 898.1 183.2 906.6 194.1 C 910.4 199 914.9 203 919.4 206.9 C 922.5 209.7 925.7 212.6 928.5 215.7 C 937.7 225.8 942.9 237.6 942.9 248 L 943.2 251.4 L 943.2 333.5 L 973.1 333.5 L 973.1 247.1 C 973.7 235 977.3 228.6 985 218.7 C 988.4 214.4 992.6 210.6 996.7 207 C 1000.7 203.3 1005 199.6 1008.7 195.1 C 1017.9 184 1023.4 170.2 1024.5 154.9 Z M 1024.5 85.6 "/></svg>
+    </div>
+
+    <span class="tag">עדכוני כלים וטכנולוגיה — גבאי AI</span>
+    <p class="kicker">תקלה נפוצה, פתרון של דקה</p>
+
+    <!-- 2. Main headline -->
+    <h1>כפתור ה-Copilot נעלם מהאקסל?<br><span class="accent">שתי בדיקות קטנות, והוא חוזר.</span></h1>
+
+    <!-- 3. Opening -->
+    <p class="lead">בשבוע האחרון קיבלנו <strong>הרבה פניות</strong> על אותה תקלה: פותחים קובץ ב-<strong>Excel שמותקן במחשב</strong>, והכפתור של Copilot פשוט לא שם. החדשות הטובות: ברוב המקרים זו <strong>לא תקלה במחשב</strong>, אלא אחד משני דברים פשוטים, ואפשר לתקן את שניהם לבד <strong>בפחות מדקה</strong>, בלי לחכות לתמיכה.</p>
+  </header>
+
+  <!-- 4. Why -->
+  <section>
+    <div class="label en">01 — WHY</div>
+    <h2>למה הכפתור נעלם?</h2>
+    <p>כדי ש-Copilot יופיע, אקסל צריך לדעת <strong>שני דברים</strong>: שאתם עובדים על <strong>קובץ אמיתי ששמור במחשב</strong>, ושאתם מחוברים עם <strong>החשבון הארגוני</strong> שיש לו רישיון Copilot. אם אחד מהם חסר, הכפתור נעלם או מופיע באפור.</p>
+    <div class="why-grid">
+      <div class="card">
+        <h3>📁 הקובץ לא שמור במחשב</h3>
+        <p>קובץ שנפתח ישר מקובץ מצורף במייל, מ-Teams או מהדפדפן נפתח לרוב כ<strong>עותק זמני</strong> או במצב <strong>"תצוגה מוגנת"</strong>, ושם Copilot לא זמין.</p>
+      </div>
+      <div class="card">
+        <h3>👤 החשבון הלא נכון מחובר</h3>
+        <p>אם אקסל מחובר ל<strong>חשבון Microsoft פרטי</strong> (Hotmail, Outlook.com, Gmail) או לא מחובר בכלל, אין לו גישה לרישיון של החברה.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Steps -->
+  <section>
+    <div class="label en">02 — STEP BY STEP</div>
+    <h2>בודקים ומתקנים, שלב אחרי שלב</h2>
+
+    <!-- Step 1 -->
+    <div class="card step">
+      <div class="step-head">
+        <span class="step-num">שלב #1</span>
+        <h3>מוודאים שהכפתור באמת חסר</h3>
+        <span class="step-icon">💡</span>
+      </div>
+      <p>לוחצים על הכרטיסייה <span class="ui">בית</span> (<bdi>Home</bdi>) בסרגל העליון. כפתור <strong>Copilot</strong> נמצא <strong>בקצה של רצועת הכלים</strong> (בממשק בעברית בצד שמאל, באנגלית בצד ימין).</p>
+      <p>אם הכפתור <strong>לא מופיע</strong> או <strong>אפור ולא לחיץ</strong>, ממשיכים לשלב הבא.</p>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="card step">
+      <div class="step-head">
+        <span class="step-num">שלב #2</span>
+        <h3>בודקים: האם הקובץ שמור במחשב?</h3>
+        <span class="step-icon">⛔</span>
+      </div>
+      <p>יש שלוש דרכים מהירות לבדוק. מספיק שאחת מהן "נדלקת" כדי לדעת שהקובץ <strong>לא</strong> שמור כמו שצריך:</p>
+
+      <div class="how-title">א. מסתכלים על החלק העליון של החלון</div>
+      <ul class="how">
+        <li>מופיע <strong>פס צהוב</strong> עם הכיתוב <span class="ui">תצוגה מוגנת</span> (<bdi>Protected View</bdi>) וכפתור <span class="ui">אפשר עריכה</span>? הקובץ נפתח ממייל או מהאינטרנט, והוא <strong>עותק זמני</strong>.</li>
+        <li>ליד שם הקובץ כתוב <span class="ui">קריאה בלבד</span> (<bdi>Read-Only</bdi>)? אקסל לא יאפשר לעבוד עליו כרגיל.</li>
+        <li>שם הקובץ הוא <span class="ui">חוברת1</span> (<bdi>Book1</bdi>) או דומה? הקובץ <strong>עוד לא נשמר אף פעם</strong>.</li>
+      </ul>
+
+      <div class="how-title">ב. בודקים איפה הקובץ יושב</div>
+      <ol class="how">
+        <li>לוחצים על <span class="ui">קובץ</span> (<bdi>File</bdi>) בפינה העליונה.</li>
+        <li>בוחרים <span class="ui">מידע</span> (<bdi>Info</bdi>).</li>
+        <li>מתחת לשם הקובץ מופיע <strong>הנתיב</strong> שבו הוא שמור.</li>
+      </ol>
+      <div class="verdict">
+        <div class="ok"><b>✅ תקין</b>תיקייה במחשב, למשל <bdi>Desktop</bdi> (שולחן העבודה), <bdi>Documents</bdi> (מסמכים) או התיקייה הקבועה שלכם.</div>
+        <div class="bad"><b>⛔ לא תקין</b>נתיב עם המילים <bdi>Temp</bdi>, <bdi>INetCache</bdi> או <bdi>Content.Outlook</bdi>, או שאין נתיב בכלל.</div>
+      </div>
+      <span class="path">C:\Users\...\AppData\Local\Temp\...</span>
+      <p style="font-size:14.5px;color:var(--text-muted)">↑ ככה נראה נתיב של קובץ זמני. אם רואים משהו כזה, הקובץ לא באמת שמור אצלכם.</p>
+
+      <div class="how-title">ג. התיקון: שומרים עותק במחשב</div>
+      <ol class="how">
+        <li>לוחצים <span class="ui">קובץ</span> ← <span class="ui">שמירה בשם</span> (<bdi>Save As</bdi>) ← <span class="ui">עיון</span> (<bdi>Browse</bdi>).</li>
+        <li>בוחרים תיקייה במחשב (למשל <strong>שולחן העבודה</strong> או <strong>מסמכים</strong>).</li>
+        <li>בשדה <span class="ui">שמור כסוג</span> משאירים <strong>חוברת עבודה של Excel</strong> <bdi>(*.xlsx)</bdi>.</li>
+        <li>לוחצים <span class="ui">שמור</span>.</li>
+        <li><strong>סוגרים את הקובץ ופותחים אותו מחדש</strong> מהמקום ששמרתם.</li>
+      </ol>
+      <div class="note">⛔ לחיצה על <strong>"אפשר עריכה"</strong> בפס הצהוב <strong>לא מספיקה</strong>. הקובץ עדיין זמני, וכל מה שתעשו בו עלול ללכת לאיבוד. קודם שומרים, אחר כך עובדים.</div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="card step">
+      <div class="step-head">
+        <span class="step-num">שלב #3</span>
+        <h3>בודקים: איזה חשבון מחובר לאקסל?</h3>
+        <span class="step-icon">🔑</span>
+      </div>
+      <div class="how-title">הדרך המהירה</div>
+      <p>בשורה העליונה של חלון האקסל מופיעים <strong>השם או תמונת הפרופיל</strong> שלכם. לוחצים עליהם, ונפתח חלון קטן שמציג את <strong>כתובת המייל</strong> של החשבון המחובר.</p>
+
+      <div class="how-title">הדרך המלאה</div>
+      <ol class="how">
+        <li>לוחצים <span class="ui">קובץ</span> (<bdi>File</bdi>).</li>
+        <li>בתחתית התפריט בוחרים <span class="ui">חשבון</span> (<bdi>Account</bdi>).</li>
+        <li>תחת <span class="ui">פרטי משתמש</span> (<bdi>User Information</bdi>) מופיעים השם והמייל של החשבון המחובר.</li>
+      </ol>
+      <div class="verdict">
+        <div class="ok"><b>✅ תקין</b>המייל הארגוני שלכם, שנגמר ב-<bdi>@gabaygroup.com</bdi>.</div>
+        <div class="bad"><b>⛔ לא תקין</b>מייל פרטי (<bdi>gmail</bdi>, <bdi>hotmail</bdi>, <bdi>outlook.com</bdi> וכו'), מייל של מישהו אחר, או כפתור <span class="ui">כניסה</span> (<bdi>Sign in</bdi>), כלומר אף חשבון לא מחובר.</div>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="card step">
+      <div class="step-head">
+        <span class="step-num">שלב #4</span>
+        <h3>מחליפים לחשבון הארגוני</h3>
+        <span class="step-icon">🔑</span>
+      </div>
+      <ol class="how">
+        <li>באותו מסך (<span class="ui">קובץ</span> ← <span class="ui">חשבון</span>) לוחצים <span class="ui">החלף חשבון</span> (<bdi>Switch account</bdi>).</li>
+        <li>אם החשבון הארגוני כבר מופיע ברשימה, בוחרים בו. אם לא, בוחרים <strong>הוספת חשבון</strong> ומקלידים את <strong>המייל הארגוני</strong>.</li>
+        <li>מזינים את <strong>אותה סיסמה שבה אתם נכנסים ל-Outlook</strong>, ומאשרים אימות נוסף אם מתבקש.</li>
+        <li>אם לא נכנסתם בכלל (מופיע <span class="ui">כניסה</span>), לוחצים עליו ומתחברים עם המייל הארגוני.</li>
+      </ol>
+      <div class="note tip">💡 אם חשבון פרטי ממשיך "לקפוץ", אפשר ללחוץ עליו <span class="ui">יציאה</span> (<bdi>Sign out</bdi>) ואז להתחבר מחדש עם הארגוני. שימו לב: יציאה מחשבון באקסל מוציאה אותו גם מ-Word ומ-Outlook באותו מחשב.</div>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="card step">
+      <div class="step-head">
+        <span class="step-num">שלב #5</span>
+        <h3>סוגרים הכול, פותחים מחדש ובודקים</h3>
+        <span class="step-icon">✅</span>
+      </div>
+      <ol class="how">
+        <li>סוגרים את <strong>כל</strong> חלונות האקסל (גם קבצים אחרים שפתוחים).</li>
+        <li>פותחים מחדש את הקובץ <strong>מהתיקייה במחשב</strong>.</li>
+        <li>נכנסים ל<span class="ui">בית</span> ומחפשים את כפתור Copilot.</li>
+      </ol>
+      <p>עדיין לא מופיע? מעדכנים את Office: <span class="ui">קובץ</span> ← <span class="ui">חשבון</span> ← <span class="ui">אפשרויות עדכון</span> ← <span class="ui">עדכן כעת</span>. אם גם זה לא עוזר, <strong>זה הזמן לפנות אלינו</strong>.</p>
+    </div>
+  </section>
+
+  <!-- 6. Quick diagnosis -->
+  <section>
+    <div class="label en">03 — QUICK DIAGNOSIS</div>
+    <h2>מה רואים על המסך, ומה זה אומר</h2>
+    <div class="diag">
+      <div class="card">
+        <div class="sym">רואים: פס צהוב "תצוגה מוגנת"</div>
+        <div class="res">הקובץ נפתח ממייל או מהאינטרנט</div>
+        <div class="go">← שומרים במחשב (שלב #2)</div>
+      </div>
+      <div class="card">
+        <div class="sym">רואים: "קריאה בלבד" או "חוברת1"</div>
+        <div class="res">הקובץ לא שמור כמו שצריך</div>
+        <div class="go">← שמירה בשם (שלב #2)</div>
+      </div>
+      <div class="card">
+        <div class="sym">רואים: מייל פרטי או כפתור "כניסה"</div>
+        <div class="res">החשבון הלא נכון מחובר</div>
+        <div class="go">← מחליפים חשבון (שלבים #3–#4)</div>
+      </div>
+      <div class="card">
+        <div class="sym">רואים: הכול תקין, ועדיין אין כפתור</div>
+        <div class="res">צריך הפעלה מחדש או עדכון</div>
+        <div class="go">← שלב #5, ואז פונים אלינו</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Common mistakes -->
+  <section>
+    <div class="label en">04 — HEADS UP</div>
+    <h2>שימו לב: טעויות נפוצות</h2>
+    <div class="card">
+      <div class="mistake">
+        <span class="x">⛔</span>
+        <div><h3>עובדים ישר על הקובץ המצורף מהמייל</h3><p>זה עותק זמני. Copilot לא יופיע, ושינויים עלולים לא להישמר. תמיד שומרים קודם.</p></div>
+      </div>
+      <div class="mistake">
+        <span class="x">⛔</span>
+        <div><h3>מתחברים לחשבון הפרטי כי Windows הציע אותו</h3><p>כשמופיע חלון כניסה, בודקים שהמייל הוא <bdi>@gabaygroup.com</bdi> לפני שלוחצים "המשך".</p></div>
+      </div>
+      <div class="mistake">
+        <span class="x">⛔</span>
+        <div><h3>סוגרים רק את הקובץ הנוכחי</h3><p>אחרי החלפת חשבון צריך לסגור <strong>את כל</strong> חלונות האקסל, אחרת השינוי לא תמיד נקלט.</p></div>
+      </div>
+      <div class="mistake">
+        <span class="x">⛔</span>
+        <div><h3>שומרים כ-CSV או בפורמט ישן</h3><p>שומרים כ<strong>חוברת עבודה של Excel</strong> <bdi>(.xlsx)</bdi>. בקבצי <bdi>CSV</bdi> או <bdi>.xls</bdi> ישנים, Copilot עלול לא להופיע.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Checklist -->
+  <section class="checklist">
+    <div class="label en">05 — CHECKLIST</div>
+    <h2>בדיקה מהירה לפני שפונים לתמיכה</h2>
+    <ul>
+      <li>✅ אין פס צהוב של "תצוגה מוגנת" ואין "קריאה בלבד"</li>
+      <li>✅ ב<strong>קובץ ← מידע</strong> הנתיב מוביל לתיקייה במחשב, לא ל-<bdi>Temp</bdi></li>
+      <li>✅ הקובץ שמור כ-<bdi>.xlsx</bdi></li>
+      <li>✅ ב<strong>קובץ ← חשבון</strong> מופיע המייל הארגוני <bdi>@gabaygroup.com</bdi></li>
+      <li>✅ סגרתי את כל חלונות האקסל ופתחתי מחדש</li>
+    </ul>
+  </section>
+
+  <!-- 9. Quick tips -->
+  <section>
+    <div class="label en">06 — QUICK TIPS</div>
+    <h2>טיפים מהירים</h2>
+    <div class="tips">
+      <div class="card"><span class="i">💡</span><p><strong>מקבלים אקסל במייל?</strong> לוחצים קליק ימני על הקובץ המצורף ב-Outlook ← <span class="ui">שמירה בשם</span>, ורק אז פותחים אותו מהתיקייה.</p></div>
+      <div class="card"><span class="i">💡</span><p><strong>חשבון אחד במחשב העבודה.</strong> אם אין סיבה מיוחדת, עדיף שרק החשבון הארגוני יהיה מחובר ל-Office.</p></div>
+      <div class="card"><span class="i">💡</span><p><strong>זוכרים את שתי השאלות:</strong> "איפה הקובץ שמור?" ו"עם איזה מייל אני מחובר?". הן פותרות את רוב המקרים.</p></div>    </div>
+  </section>
+
+  <!-- 10. Footer -->
+  <footer>
+    <h2>עדיין תקועים? אנחנו כאן.</h2>
+    <p style="color:var(--text-muted);margin:0">אם עברתם על הצ'קליסט והכפתור עדיין לא חזר, כתבו לנו ותצרפו צילום מסך של <strong>קובץ ← חשבון</strong>.</p>
+    <div class="team">
+      <div class="member"><b>עומר</b><a href="mailto:omer@gabaygroup.com"><bdi>omer@gabaygroup.com</bdi></a></div>
+      <div class="member"><b>יובל</b><a href="mailto:yuval@gabaygroup.com"><bdi>yuval@gabaygroup.com</bdi></a></div>
+      <div class="member"><b>מוטי</b><a href="mailto:moti@gabaygroup.com"><bdi>moti@gabaygroup.com</bdi></a></div>
+    </div>
+    <a class="cta" href="mailto:omer@gabaygroup.com,yuval@gabaygroup.com,moti@gabaygroup.com?subject=Copilot%20%D7%9C%D7%90%20%D7%9E%D7%95%D7%A4%D7%99%D7%A2%20%D7%91%D7%90%D7%A7%D7%A1%D7%9C">פנו לצוות גבאי AI</a>
+    <div class="sign en">GABAY AI · GABAY. THE MAKING OF NEW.</div>
+  </footer>
+
+</div>
+</body>
+</html>
