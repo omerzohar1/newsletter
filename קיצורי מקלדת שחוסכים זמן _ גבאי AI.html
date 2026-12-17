@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>קיצורי מקלדת שחוסכים זמן | גבאי AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#462B40;--orange:#F26724;--terra:#CC6D3F;--light:#F0EFEC;--gold:#CAA06D;--white:#fff;
+--muted:rgba(70,43,64,.65);--border:rgba(70,43,64,.14);--soft:rgba(70,43,64,.05)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--light);color:var(--plum);font-family:"Simpler Wide","Simpler","Assistant","Heebo",sans-serif;font-size:17px;line-height:1.65}
+.en{font-family:"Ploni ML","Montserrat","Assistant",sans-serif;letter-spacing:.04em}
+.wrap{max-width:780px;margin:0 auto;padding:0 18px 48px}
+header.top{background:var(--plum);color:#fff;padding:26px 0 0}
+.brand{display:flex;align-items:center;gap:14px;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:12px;color:var(--gold)}
+.logo .m{width:22px} .logo .w{width:104px;color:#fff}
+.tag{font-size:13px;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 12px;color:rgba(255,255,255,.85)}
+.hero{padding:40px 0 46px}
+.kicker{font-size:13px;letter-spacing:.12em;color:var(--gold);text-transform:uppercase}
+.hero h1{font-size:clamp(30px,6vw,46px);line-height:1.15;margin:10px 0 14px;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero p{font-size:18px;color:rgba(255,255,255,.85);margin:0 0 22px;max-width:620px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:16px;border-radius:10px;padding:12px 20px;cursor:pointer;text-decoration:none;border:0}
+.btn.primary{background:var(--orange);color:#fff}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
+.btn.dark{background:var(--plum);color:#fff}
+.label{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.12em;color:var(--terra);margin:44px 0 10px;font-weight:700}
+.label::after{content:"";flex:1;height:1px;background:var(--border)}
+h2{font-size:28px;line-height:1.25;margin:0 0 12px}
+.card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:22px}
+.intro{margin-top:-24px;position:relative}
+.intro p{margin:0 0 10px} .intro p:last-child{margin:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mini{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+.mini b{display:block;font-size:17px;margin-bottom:4px}
+.mini span{color:var(--muted);font-size:15px}
+.steps{display:grid;gap:12px}
+.step{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+.step .n{background:var(--plum);color:#fff;border-radius:10px;padding:8px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.step h4{margin:0 0 4px;font-size:18px} .step p{margin:0;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.legend span{background:var(--soft);border-radius:8px;padding:4px 10px;font-size:14px}
+kbd{display:inline-block;min-width:24px;text-align:center;font-family:"Montserrat","Assistant",sans-serif;font-size:13px;font-weight:600;background:var(--light);border:1px solid var(--border);border-bottom-width:2px;border-radius:6px;padding:2px 7px;color:var(--plum);white-space:nowrap}
+kbd.mac{background:#fff}
+.keys{display:inline-flex;flex-wrap:wrap;align-items:center;gap:3px}
+.plus{color:var(--muted);font-size:12px} .or{color:var(--terra);margin:0 5px;font-weight:700}
+.txt{font-size:13px;color:var(--muted)}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.jump a{background:#fff;border:1px solid var(--border);border-radius:999px;padding:6px 14px;color:var(--plum);text-decoration:none;font-weight:600;font-size:15px}
+.sc{padding:0;overflow:hidden;margin-bottom:16px}
+.sc-head{display:flex;align-items:center;gap:12px;padding:16px 20px;background:var(--plum);color:#fff}
+.sc-head h3{margin:0;font-size:22px;line-height:1.1} .sc-head p{margin:0;font-size:14px;color:rgba(255,255,255,.75)}
+.sc-ic{font-size:26px} .count{margin-inline-start:auto;font-size:13px;color:var(--gold);border:1px solid rgba(202,160,109,.5);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.thead,.row{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:10px;padding:10px 20px;align-items:center}
+.thead{background:var(--soft);font-size:13px;font-weight:700;color:var(--muted)}
+.row{border-top:1px solid var(--border)}
+.row:nth-child(even){background:rgba(240,239,236,.45)}
+.act{font-weight:600;font-size:16px;line-height:1.35}
+.star{color:var(--orange);margin-inline-end:6px}
+.nk{white-space:nowrap;unicode-bidi:isolate} .note kbd{font-size:11px;padding:0 5px}
+.note{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:4px;line-height:1.45}
+.os{display:none}
+.k{direction:rtl}
+.warn{border-inline-start:4px solid var(--orange)}
+.mist{display:grid;gap:10px}
+.mist div{padding:12px 0;border-top:1px solid var(--border)} .mist div:first-child{border-top:0;padding-top:0}
+.mist>div>b{display:block} .mist span{color:var(--muted)}
+.check{background:var(--plum);color:#fff;border-radius:12px;padding:24px}
+.check h3{margin:0 0 12px;font-size:22px}
+.check ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.check li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:10px 14px}
+.tips{display:grid;gap:10px}
+.tip{display:flex;gap:12px} .tip .i{font-size:20px}
+.printcta{text-align:center;background:#fff;border:1px dashed var(--terra);border-radius:12px;padding:24px;margin-top:14px}
+.printcta p{margin:0 0 12px;color:var(--muted)}
+footer{background:var(--plum);color:#fff;margin-top:48px;padding:36px 0}
+footer h3{margin:0 0 6px;font-size:22px} footer p{margin:0 0 16px;color:rgba(255,255,255,.78)}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.team div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:12px}
+.team b{display:block} .team a{color:var(--gold);font-size:14px;text-decoration:none}
+.foot-logo{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.15);padding-top:18px;margin-top:22px;font-size:13px;color:rgba(255,255,255,.6)}
+.foot-logo .w{width:84px;color:#fff}
+.print-sheet{display:none}
+@media (max-width:640px){
+  body{font-size:16px}
+  .grid2,.team{grid-template-columns:1fr}
+  .thead{display:none}
+  .row{grid-template-columns:1fr 1fr;gap:6px 12px}
+  .row .act{grid-column:1/-1}
+  .os{display:block;font-size:11px;color:var(--muted);margin-bottom:2px}
+}
+/* ===== PRINT: show only the cheat sheet ===== */
+@media print{
+  @page{size:A4 portrait;margin:9mm}
+  body{background:#fff;font-size:8pt;line-height:1.2;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .screen{display:none!important}
+  .print-sheet{display:block}
+  .ps-head{display:flex;justify-content:space-between;align-items:center;background:var(--plum);color:#fff;border-radius:6px;padding:6px 12px;margin-bottom:6px}
+  .ps-head h1{font-size:15pt;margin:0} .ps-head .w{width:70px;color:#fff} .ps-head .m{width:12px;color:var(--gold)}
+  .ps-head small{font-size:8pt;color:rgba(255,255,255,.8)}
+  .ps-legend{font-size:7.8pt;color:var(--muted);margin:0 0 6px;text-align:center}
+  .pcols{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+  .pbox{break-inside:avoid;border:1px solid var(--border);border-radius:6px;margin:0 0 4mm;overflow:hidden}
+  .pbox h4{margin:0;background:var(--light);padding:3px 8px;font-size:10.5pt;border-bottom:2px solid var(--orange)}
+  .pbox table{width:100%;border-collapse:collapse;table-layout:fixed}
+  .pbox th{font-size:7pt;color:var(--muted);text-align:right;padding:2px 6px;border-bottom:1px solid var(--border)}
+  .pbox td{padding:2px 5px;border-bottom:1px solid rgba(70,43,64,.08);vertical-align:top}
+  .pbox tr:last-child td{border-bottom:0}
+  .pbox th:first-child{width:42%} .pa{font-weight:600} .pw,.pm{font-family:"Montserrat","Assistant",sans-serif;font-size:7pt} .pw[dir=ltr],.pm[dir=ltr]{text-align:left}
+  .pm{color:var(--terra)}
+  .ps-foot{text-align:center;font-size:7.5pt;color:var(--muted);margin-top:2mm}
+}
+</style>
+</head>
+<body>
+<div class="screen">
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo"><span class="m"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 251 520" fill="currentColor" aria-hidden="true"><path d="M 0.1 395.7 C 2.4 458.8 55 516.8 118.8 519.8 C 192.4 523.4 249.6 468.5 251 394.9 L 251 107.7 C 249.8 73.1 240.4 46.1 212.1 25.3 C 187.6 7.3 157.5 0.3 127.4 0 C 119.5 -0.1 111.1 0.1 103.2 1 C 47.6 7.5 3.6 53.5 0.5 109.8 C 0.2 195.3 0.8 280.7 0.5 366.1 C 0.5 375.9 -0.3 385.8 0.1 395.7 Z M 19.1 236.2 C 45.6 237.8 83.8 228.5 97.3 258.9 C 102.3 270.1 102 284.6 96.3 295.6 C 89.1 309.7 76.5 314.8 62.3 316.5 C 62 316.5 61.6 316.4 61.2 316.4 L 17.9 316.4 L 17.9 236.7 L 19.1 236.1 Z M 17.9 219.1 L 17.9 180.6 C 21 185 23.9 189.7 27.5 193.9 C 34.5 202.4 43.9 209.8 53.5 215.2 C 55.7 216.5 58.6 217.3 60.4 219.1 L 17.9 219.1 Z M 59.3 334.3 C 61.8 334.3 64.2 334.4 66.3 334.6 C 85.7 337.1 100.7 353.8 100.7 374 C 100.7 395.8 83 413.7 61.2 413.7 L 19.6 413.7 C 18.4 408.3 17.7 402.9 17.5 397.4 L 17.9 334.5 L 49.4 334.3 L 59.3 334.3 Z M 151.6 500.2 C 126.2 505.7 100.2 502.7 77.2 490.3 C 54.6 478 35.4 456.3 25.2 431.5 L 61.2 431.5 C 83.5 431.5 102.9 418.6 112.3 399.8 C 114.3 410.1 117.6 420.2 126.3 430 C 135.2 440.2 151 445.3 151.7 460.5 Z M 160 435.7 C 157.4 434 155.4 431.8 153 429.9 C 144.6 423.2 137.9 419.3 132.9 409.1 C 131.2 405.6 128.5 397.3 128.6 393.5 C 128.6 391.9 131.5 390.5 132.7 389.4 C 151.8 371.6 146.4 347 147.5 323.5 L 148 323.2 C 164.9 323.4 181.8 322.8 198.7 323.1 C 199.4 323.1 200 323.4 200.7 323.4 C 201.5 323.5 202.6 322.7 203.5 323.3 L 203.8 355.4 C 203.2 366.7 203.7 377.7 200.1 388.7 C 193.2 409.6 172.4 418.9 160 435.7 Z M 203.8 306 L 147.4 306 C 147.3 287.5 145.5 271.6 153.2 253.2 C 160.4 236 192 235.2 199.1 253.1 C 205.5 269.2 203.8 288.1 203.8 306 Z M 227.5 431.2 C 218.2 459.7 196 483.6 168.1 494.5 C 168.2 484.4 167.5 474.1 167.9 464 C 169.1 439.9 192.6 430.5 206.1 413.3 C 212.7 404.8 216.8 394.6 218.7 384.1 L 234 384.1 C 234 400 232.4 416 227.5 431.2 Z M 234 366.8 L 233.4 367.3 L 221 367.3 C 219.8 366.2 220.8 364.6 220.8 363.2 C 221.4 345 220.9 326.5 220.8 308.3 C 220.7 279.3 226.5 223.2 175.6 223.2 C 138.4 223.2 130.3 260 130.3 278.4 C 130.3 302.6 133.1 327.8 130.3 351.8 C 128.4 368.9 123.8 374 118.6 377.4 C 118.5 377.5 118.4 377.6 118.4 377.5 C 118.4 376.3 118.5 375.2 118.5 374 C 118.5 356.4 110.6 340.7 98.3 330.2 C 96.4 328.3 94.3 326.6 91.7 325.1 C 121.2 307.1 126.9 263.2 103.9 237.6 L 93.1 227.9 L 93.7 226.9 C 100 225.8 106.1 225.3 112.2 223.4 C 132 217.4 144.9 204.5 150.8 184.6 C 156.2 166.5 154.1 147.6 154.5 128.9 L 233.4 128.9 L 234 129.5 L 234 366.8 Z M 199.9 45 C 227.8 50.5 234 87.7 233.6 111.5 L 154.5 111.5 C 154.7 97.5 153.4 82.6 158 69.2 C 164.2 51.2 181.2 41.3 199.9 45 Z M 48.4 44.6 C 74.4 20.6 108.6 13.4 143.2 17.4 C 156 18.9 169.6 22.2 181.1 27.9 C 169.7 30.9 159.2 36.9 151.6 46.1 C 142 57.7 138.1 73.1 137.4 88.1 C 136.4 112.1 138.7 137.2 137.5 161.2 C 136.8 173.6 132.9 191 122.5 198.9 C 122.2 199.2 122.1 199.6 121.5 199.5 L 121.5 116.6 C 121.5 114.2 117 110.6 114.5 110.4 C 103.6 111.1 91.6 109.4 80.8 110.4 C 74.8 110.9 70.7 116.6 73.2 122.4 C 74.1 124.7 77.7 127.5 80.1 127.5 L 103.9 127.5 L 104.4 128 L 104.4 207.1 L 103.9 207.6 C 75.6 212.7 47.8 196.1 33.1 172.6 C 8.3 132.7 13.5 76.9 48.4 44.6 Z M 48.4 44.6 "/></svg></span><span class="w"><svg xmlns="http://www.w3.org/2000/svg" viewBox="55.3 85.1 969.2 251.5" fill="currentColor" aria-label="GABAY"><path d="M 122.2 85.1 C 84.7 85.1 55.3 116.2 55.3 156 L 55.3 266.1 C 55.3 305.6 84.7 336.6 122.2 336.6 C 159.7 336.6 189.4 305.6 189.4 266.1 L 189.4 222.7 L 118.8 222.7 L 118.8 253.8 L 159.6 253.8 L 159.6 266.2 C 159.6 287.9 142.8 305.5 122.2 305.5 C 112.2 305.5 103.4 301.7 95.9 294.3 C 88.7 286.3 85.1 276.8 85.1 266.2 L 85.1 156 C 85.1 134.1 101.7 116.2 122.1 116.2 C 142.5 116.2 159.6 134.4 159.6 156 L 159.6 159.4 L 189.4 159.4 L 189.4 156 C 189.4 116.9 159.3 85.1 122.2 85.1 M 330.8 85.1 C 293.3 85.1 263.9 116.2 263.9 156 L 263.9 336.6 L 293.8 336.6 L 293.8 253.8 L 368.3 253.8 L 368.3 336.6 L 398.1 336.6 L 398.1 156 C 398.1 116.9 367.9 85.1 330.8 85.1 M 330.8 116.2 C 351.1 116.2 368.2 134.5 368.2 156 L 368.2 222.7 L 293.7 222.7 L 293.7 156 C 293.7 134.1 310.3 116.2 330.8 116.2 Z M 330.8 116.2 M 748.1 85.1 C 710.6 85.1 681.3 116.2 681.3 156 L 681.3 336.6 L 711.1 336.6 L 711.1 253.8 L 785.6 253.8 L 785.6 336.6 L 815.4 336.6 L 815.4 156 C 815.4 116.9 785.2 85.1 748.1 85.1 M 748.1 116.2 C 768.5 116.2 785.6 134.5 785.6 156 L 785.6 222.7 L 711.1 222.7 L 711.1 156 C 711.1 134.1 727.7 116.2 748.1 116.2 Z M 748.1 116.2 M 606.7 156 C 606.7 116.9 576.6 85.1 539.5 85.1 L 472.6 85.1 L 472.6 336.6 L 539.5 336.6 C 577.2 336.6 606.7 305.6 606.7 266.1 C 606.7 244.4 597.7 224.6 581.7 211.1 C 597.7 197.5 606.7 177.7 606.7 156 M 539.5 195.3 L 502.4 195.3 L 502.4 116.2 L 539.5 116.2 C 559.8 116.2 576.9 134.5 576.9 156 C 576.9 177.6 560.1 195.3 539.5 195.3 Z M 539.5 305.5 L 502.4 305.5 L 502.4 226.4 L 539.5 226.4 C 559.8 226.4 576.9 244.6 576.9 266.2 C 576.9 287.7 560.1 305.5 539.5 305.5 Z M 539.5 305.5 M 1024.5 85.6 L 994.8 85.6 L 994.8 153.1 C 993.7 169.9 985.1 178.7 975.1 188.8 C 969 195 962.7 201.3 958 209.9 C 955.4 205.2 952.2 200.6 948.4 196.4 C 946.1 193.8 943.5 191.4 941 189 C 937.5 185.8 934.3 182.8 931.6 179.3 C 925 170.5 921.6 161 921.1 149.4 L 921.1 85.6 L 891.8 85.6 L 891.8 156.6 C 893 170.3 898.1 183.2 906.6 194.1 C 910.4 199 914.9 203 919.4 206.9 C 922.5 209.7 925.7 212.6 928.5 215.7 C 937.7 225.8 942.9 237.6 942.9 248 L 943.2 251.4 L 943.2 333.5 L 973.1 333.5 L 973.1 247.1 C 973.7 235 977.3 228.6 985 218.7 C 988.4 214.4 992.6 210.6 996.7 207 C 1000.7 203.3 1005 199.6 1008.7 195.1 C 1017.9 184 1023.4 170.2 1024.5 154.9 Z M 1024.5 85.6 "/></svg></span></div>
+      <span class="tag">עדכוני כלים וטכנולוגיה — גבאי AI</span>
+    </div>
+    <div class="hero">
+      <div class="kicker en">TIPS · PRODUCTIVITY</div>
+      <h1>מחפשים כל פעם בתפריטים?<br><em>שתי אצבעות</em> וזה כבר קרה</h1>
+      <p>55 קיצורי המקלדת השימושיים ביותר ל-Windows ול-Mac, מסודרים לפי תוכנה. בסוף יש דף מרוכז שמדפיסים ושמים ליד המחשב.</p>
+      <div class="btns">
+        <button class="btn primary" onclick="window.print()">🖨️ להדפסה</button>
+        <a class="btn ghost" href="#shortcuts">לרשימה המלאה ↓</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="card intro">
+    <p>רוב הזמן שלנו מול המחשב הולך על פעולות קטנות שחוזרות על עצמן: <b>להעתיק, לסמן, לעצב, לעבור בין חלונות</b>. כל אחת לוקחת כמה שניות עם העכבר, ועם המקלדת כמעט אפס.</p>
+    <p>לא צריך לזכור הכול. מספיק <b>לבחור 3 קיצורים לשבוע</b>, להשתמש בהם עד שהם נכנסים לידיים, ולהוסיף עוד.</p>
+  </div>
+
+  <div class="label en">01 — WHY IT MATTERS</div>
+  <h2>למה זה שווה את המאמץ</h2>
+  <div class="grid2">
+    <div class="mini"><b>⏱️ פחות זמן על פעולות קטנות</b><span>כמה שניות לכל פעולה, עשרות פעמים ביום. זה מצטבר.</span></div>
+    <div class="mini"><b>🎯 פחות טעויות</b><span>קיבוע $ בנוסחה או הדבקת ערכים בלבד בלחיצה, במקום לחפש בתפריט.</span></div>
+    <div class="mini"><b>📽️ הצגה בטוחה מול לקוחות</b><span>מסך שחור, קפיצה לשקופית ויציאה מהמצגת, בלי לגמגם עם העכבר.</span></div>
+    <div class="mini"><b>🔒 אבטחת מידע</b><span><b>Win + L</b> כשקמים מהשולחן. מסך פתוח עם נתוני לקוחות הוא סיכון.</span></div>
+  </div>
+
+  <div class="label en">02 — HOW TO START</div>
+  <h2>איך מתחילים</h2>
+  <div class="card steps">
+    <div class="step"><span class="n">שלב #1</span><div><h4>💡 מכירים את המקשים של Mac</h4><p>ב-Mac רוב הקיצורים עובדים עם <b>Command</b> במקום Ctrl. אלה הסימנים שתראו ברשימה:</p>
+      <div class="legend"><span><kbd class="mac">⌘</kbd> Command</span><span><kbd class="mac">⌥</kbd> Option</span><span><kbd class="mac">⇧</kbd> Shift</span><span><kbd class="mac">⌃</kbd> Control</span></div></div></div>
+    <div class="step"><span class="n">שלב #2</span><div><h4>⭐ בוחרים 3 קיצורים מסומנים בכוכב</h4><p>הקיצורים עם <span class="star">★</span> הם אלה שחוסכים הכי הרבה. מתחילים מהתוכנה שעובדים בה הכי הרבה.</p></div></div>
+    <div class="step"><span class="n">שלב #3</span><div><h4>🖨️ מדפיסים את דף השליפה</h4><p>לוחצים על <b>"להדפסה"</b> ומקבלים עמוד A4 אחד עם כל הקיצורים. שמים ליד המסך.</p></div></div>
+    <div class="step"><span class="n">שלב #4</span><div><h4>✅ מתרגלים שבוע, ואז מוסיפים</h4><p>בכל פעם שהיד הולכת לעכבר לפעולה מהרשימה, עוצרים ומשתמשים בקיצור. אחרי שבוע זה אוטומטי.</p></div></div>
+  </div>
+
+  <div class="label en" id="shortcuts">03 — THE SHORTCUTS</div>
+  <h2>כל הקיצורים, לפי תוכנה</h2>
+  <div class="jump">
+    <a href="#general">⌨️ כללי</a><a href="#excel">📊 Excel</a><a href="#word">📝 Word</a><a href="#ppt">📽️ PowerPoint</a>
+  </div>
+  <section class="card sc" id="general">
+<div class="sc-head"><span class="sc-ic">⌨️</span><div><h3>כללי</h3><p>Windows ו-Mac בכל תוכנה</p></div><span class="count">14 קיצורים</span></div>
+<div class="thead"><div>פעולה</div><div>Windows</div><div>Mac</div></div>
+<div class="row"><div class="act">העתקה / גזירה / הדבקה</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>C</kbd><span class="or">/</span><kbd>X</kbd><span class="or">/</span><kbd>V</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌘</kbd><span class="plus">+</span><kbd class=mac>C</kbd><span class="or">/</span><kbd class=mac>X</kbd><span class="or">/</span><kbd class=mac>V</kbd></span></div></div>
+<div class="row"><div class="act"><span class="star" title="הכי שימושי">★</span>הדבקה כטקסט נקי (בלי העיצוב של המקור)</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>V</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌘</kbd><span class="plus">+</span><kbd class=mac>⌥</kbd><span class="plus">+</span><kbd class=mac>⇧</kbd><span class="plus">+</span><kbd class=mac>V</kbd></span></div></div>
+<div class="row"><div class="act">ביטול פעולה / ביצוע מחדש</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Z</kbd><span class="or">/</span><kbd>Y</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌘</kbd><span class="plus">+</span><kbd class=mac>Z</kbd><span class="or">/</span><kbd class=mac>⌘</kbd><span class="plus">+</span><kbd class=mac>⇧</kbd><span class="plus">+</span><kbd class=mac>Z</kbd></span></div></div>
+<div class="row"><div class="act"><span class="star" title="הכי שימושי">★</span>רשימת ההעתקות האחרונות<span class="note">המחשב שומר את כל מה שהעתקתם לאחרונה, ובוחרים מהרשימה מה להדביק. ב-Windows מפעילים פעם אחת בלחיצה הראשונה. ב-Mac זה עובד רק מגרסה macOS 26 (Tahoe) ומעלה. בגרסאות קודמות אין רשימה כזו, ואפשר לבדוק את הגרסה בתפריט התפוח ← ״אודות ה-Mac הזה״.</span></div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Win</kbd><span class="plus">+</span><kbd>V</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><span class="keys" dir="ltr"><kbd class=mac>⌘</kbd><span class="plus">+</span><kbd class=mac>Space</kbd></span><span class="txt">&nbsp;ואז&nbsp;</span><span class="keys" dir="ltr"><kbd class=mac>⌘</kbd><span class="plus">+</span><kbd class=mac>4</kbd></span></span></div></div>
+<div class="row"><div class="act">החלפת שפת מקלדת עברית/אנגלית<span class="note">ב-Mac אפשר ללחוץ על מקש 🌐 <bdi dir=ltr>(Globe/fn)</bdi> בפינה השמאלית התחתונה, או על <span class=nk dir=ltr><kbd class=mac>⌃</kbd> + <kbd class=mac>Space</kbd></span>. בגלל ש-<span class=nk dir=ltr><kbd class=mac>⌃</kbd> + <kbd class=mac>Space</kbd></span> תפוס להחלפת שפה, הוא לא עובד ב-Excel וב-Word לבחירת עמודה או לניקוי עיצוב.</span></div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Alt</kbd><span class="plus">+</span><kbd>Shift</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>🌐</kbd><span class="or">/</span><kbd class=mac>⌃</kbd><span class="plus">+</span><kbd class=mac>Space</kbd></span></div></div>
+<div class="row"><div class="act">מעבר בין חלונות פתוחים</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Alt</kbd><span class="plus">+</span><kbd>Tab</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌘</kbd><span class="plus">+</span><kbd class=mac>Tab</kbd></span></div></div>
+<div class="row"><div class="act"><span class="star" title="הכי שימושי">★</span>צילום מסך של אזור נבחר</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Win</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>S</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌘</kbd><span class="plus">+</span><kbd class=mac>⇧</kbd><span class="plus">+</span><kbd class=mac>4</kbd></span></div></div>
+<div class="row"><div class="act"><span class="star" title="הכי שימושי">★</span>נעילת המחשב כשקמים מהשולחן</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Win</kbd><span class="plus">+</span><kbd>L</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌃</kbd><span class="plus">+</span><kbd class=mac>⌘</kbd><span class="plus">+</span><kbd class=mac>Q</kbd></span></div></div>
+<div class="row"><div class="act">חיפוש ופתיחת תוכנה או קובץ</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Win</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌘</kbd><span class="plus">+</span><kbd class=mac>Space</kbd></span></div></div>
+<div class="row"><div class="act">חיפוש מילה בדף או במסמך</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>F</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌘</kbd><span class="plus">+</span><kbd class=mac>F</kbd></span></div></div>
+<div class="row"><div class="act"><span class="star" title="הכי שימושי">★</span>פתיחה מחדש של לשונית שנסגרה בדפדפן</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>T</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌘</kbd><span class="plus">+</span><kbd class=mac>⇧</kbd><span class="plus">+</span><kbd class=mac>T</kbd></span></div></div>
+<div class="row"><div class="act">סגירת חלון או לשונית</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>W</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌘</kbd><span class="plus">+</span><kbd class=mac>W</kbd></span></div></div>
+<div class="row"><div class="act">הצגת שולחן העבודה</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Win</kbd><span class="plus">+</span><kbd>D</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌘</kbd><span class="plus">+</span><kbd class=mac>F3</kbd></span></div></div>
+<div class="row"><div class="act">לוח אימוג&#x27;י</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Win</kbd><span class="plus">+</span><kbd>.</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌃</kbd><span class="plus">+</span><kbd class=mac>⌘</kbd><span class="plus">+</span><kbd class=mac>Space</kbd></span></div></div>
+</section><section class="card sc" id="excel">
+<div class="sc-head"><span class="sc-ic">📊</span><div><h3>Excel</h3><p>טבלאות, נוסחאות וניווט מהיר</p></div><span class="count">16 קיצורים</span></div>
+<div class="thead"><div>פעולה</div><div>Windows</div><div>Mac</div></div>
+<div class="row"><div class="act"><span class="star" title="הכי שימושי">★</span>קפיצה לקצה הנתונים</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>חץ</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌘</kbd><span class="plus">+</span><kbd class=mac>חץ</kbd></span></div></div>
+<div class="row"><div class="act"><span class="star" title="הכי שימושי">★</span>בחירה עד קצה הנתונים</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>חץ</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌘</kbd><span class="plus">+</span><kbd class=mac>⇧</kbd><span class="plus">+</span><kbd class=mac>חץ</kbd></span></div></div>
+<div class="row"><div class="act">עריכת התא הנוכחי</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>F2</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌃</kbd><span class="plus">+</span><kbd class=mac>U</kbd></span></div></div>
+<div class="row"><div class="act"><span class="star" title="הכי שימושי">★</span>קיבוע הפניה בנוסחה ($A$1)</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>F4</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌘</kbd><span class="plus">+</span><kbd class=mac>T</kbd></span></div></div>
+<div class="row"><div class="act"><span class="star" title="הכי שימושי">★</span>סכום אוטומטי (AutoSum)</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Alt</kbd><span class="plus">+</span><kbd>=</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌘</kbd><span class="plus">+</span><kbd class=mac>⇧</kbd><span class="plus">+</span><kbd class=mac>T</kbd></span></div></div>
+<div class="row"><div class="act">הפיכת טווח לטבלה</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>T</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌃</kbd><span class="plus">+</span><kbd class=mac>T</kbd></span></div></div>
+<div class="row"><div class="act"><span class="star" title="הכי שימושי">★</span>הפעלה/כיבוי של סינון</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>L</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌘</kbd><span class="plus">+</span><kbd class=mac>⇧</kbd><span class="plus">+</span><kbd class=mac>F</kbd></span></div></div>
+<div class="row"><div class="act">עיצוב תאים</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>1</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌘</kbd><span class="plus">+</span><kbd class=mac>1</kbd></span></div></div>
+<div class="row"><div class="act">מילוי למטה מהתא שמעל</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>D</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌘</kbd><span class="plus">+</span><kbd class=mac>D</kbd></span></div></div>
+<div class="row"><div class="act"><span class="star" title="הכי שימושי">★</span>מילוי מהיר — Flash Fill<span class="note">מקלידים בעמודה ריקה וצמודה את התוצאה הרצויה לשורה הראשונה (למשל רק השם הפרטי מתוך שם מלא), עומדים על התא שמתחת ולוחצים על הקיצור. Excel ממלא את שאר העמודה לפי אותה תבנית. לא הצליח? מוסיפים דוגמה שנייה ומנסים שוב.</span></div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>E</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌃</kbd><span class="plus">+</span><kbd class=mac>E</kbd></span></div></div>
+<div class="row"><div class="act"><span class="star" title="הכי שימושי">★</span>הדבקה מיוחדת (ערכים בלבד וכו&#x27;)</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Alt</kbd><span class="plus">+</span><kbd>V</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌃</kbd><span class="plus">+</span><kbd class=mac>⌘</kbd><span class="plus">+</span><kbd class=mac>V</kbd></span></div></div>
+<div class="row"><div class="act">ירידת שורה בתוך תא</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Alt</kbd><span class="plus">+</span><kbd>Enter</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌃</kbd><span class="plus">+</span><kbd class=mac>⌥</kbd><span class="plus">+</span><kbd class=mac>Return</kbd></span></div></div>
+<div class="row"><div class="act">תאריך של היום</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>;</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌃</kbd><span class="plus">+</span><kbd class=mac>;</kbd></span></div></div>
+<div class="row"><div class="act">בחירת שורה / עמודה שלמה<span class="note">ב-Mac הקיצור לבחירת עמודה (<span class=nk dir=ltr><kbd class=mac>⌃</kbd> + <kbd class=mac>Space</kbd></span>) תפוס להחלפת שפה, אז לוחצים על האות של העמודה בראש הגיליון.</span></div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Shift</kbd><span class="plus">+</span><kbd>Space</kbd><span class="or">/</span><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Space</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⇧</kbd><span class="plus">+</span><kbd class=mac>Space</kbd><span class="or">/</span><span class="txt">לחיצה על אות העמודה</span></span></div></div>
+<div class="row"><div class="act">מעבר בין גיליונות<span class="note">חץ למטה עובר לגיליון הבא וחץ למעלה לגיליון הקודם. ב-MacBook אין מקשי Page Up/Down, ולכן fn + חץ מחליף אותם.</span></div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>PgDn</kbd><span class="or">/</span><kbd>Ctrl</kbd><span class="plus">+</span><kbd>PgUp</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌃</kbd><span class="plus">+</span><kbd class=mac>fn</kbd><span class="plus">+</span><kbd class=mac>↓</kbd><span class="or">/</span><kbd class=mac>⌃</kbd><span class="plus">+</span><kbd class=mac>fn</kbd><span class="plus">+</span><kbd class=mac>↑</kbd></span></div></div>
+<div class="row"><div class="act">הצגת נוסחאות במקום תוצאות<span class="note">המקש ` נמצא בדרך כלל משמאל ל-1, ובחלק ממקלדות ה-Mac משמאל ל-Z. המקלדת חייבת להיות באנגלית. לא עובד? בלשונית נוסחאות לוחצים על הצג נוסחאות. לחיצה נוספת מחזירה לתוצאות.</span></div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>`</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌃</kbd><span class="plus">+</span><kbd class=mac>`</kbd></span></div></div>
+</section><section class="card sc" id="word">
+<div class="sc-head"><span class="sc-ic">📝</span><div><h3>Word</h3><p>כתיבה, עיצוב ועריכה</p></div><span class="count">13 קיצורים</span></div>
+<div class="thead"><div>פעולה</div><div>Windows</div><div>Mac</div></div>
+<div class="row"><div class="act">מודגש / נטוי / קו תחתון</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>B</kbd><span class="or">/</span><kbd>I</kbd><span class="or">/</span><kbd>U</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌘</kbd><span class="plus">+</span><kbd class=mac>B</kbd><span class="or">/</span><kbd class=mac>I</kbd><span class="or">/</span><kbd class=mac>U</kbd></span></div></div>
+<div class="row"><div class="act"><span class="star" title="הכי שימושי">★</span>כותרת 1 / 2 / 3</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Alt</kbd><span class="plus">+</span><kbd>1</kbd><span class="or">/</span><kbd>2</kbd><span class="or">/</span><kbd>3</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌘</kbd><span class="plus">+</span><kbd class=mac>⌥</kbd><span class="plus">+</span><kbd class=mac>1</kbd><span class="or">/</span><kbd class=mac>2</kbd><span class="or">/</span><kbd class=mac>3</kbd></span></div></div>
+<div class="row"><div class="act"><span class="star" title="הכי שימושי">★</span>ניקוי עיצוב מהטקסט המסומן<span class="note">ב-Mac הקיצור <span class=nk dir=ltr><kbd class=mac>⌃</kbd> + <kbd class=mac>Space</kbd></span> תפוס להחלפת שפה, אז משתמשים בכפתור ניקוי העיצוב (A עם מחק) בלשונית בית.</span></div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Space</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><span class="txt">בסרגל: בית ← ניקוי כל העיצוב</span></span></div></div>
+<div class="row"><div class="act"><span class="star" title="הכי שימושי">★</span>העתקת עיצוב / הדבקת עיצוב</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>C</kbd><span class="or">/</span><kbd>V</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌘</kbd><span class="plus">+</span><kbd class=mac>⇧</kbd><span class="plus">+</span><kbd class=mac>C</kbd><span class="or">/</span><kbd class=mac>V</kbd></span></div></div>
+<div class="row"><div class="act"><span class="star" title="הכי שימושי">★</span>חיפוש והחלפה</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>H</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌃</kbd><span class="plus">+</span><kbd class=mac>H</kbd></span></div></div>
+<div class="row"><div class="act">מעבר לעמוד חדש (מעבר עמוד)</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Enter</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌘</kbd><span class="plus">+</span><kbd class=mac>Return</kbd></span></div></div>
+<div class="row"><div class="act">יישור לימין / למרכז / לשמאל</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>R</kbd><span class="or">/</span><kbd>E</kbd><span class="or">/</span><kbd>L</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌘</kbd><span class="plus">+</span><kbd class=mac>R</kbd><span class="or">/</span><kbd class=mac>E</kbd><span class="or">/</span><kbd class=mac>L</kbd></span></div></div>
+<div class="row"><div class="act"><span class="star" title="הכי שימושי">★</span>כיוון פסקה ימין-לשמאל / שמאל-לימין</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Shift ימני</kbd><span class="or">/</span><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Shift שמאלי</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><span class="txt">בסרגל: כפתורי כיוון טקסט</span></span></div></div>
+<div class="row"><div class="act">הגדלה / הקטנה של גודל הגופן</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>&gt;</kbd><span class="or">/</span><kbd>&lt;</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌘</kbd><span class="plus">+</span><kbd class=mac>⇧</kbd><span class="plus">+</span><kbd class=mac>&gt;</kbd><span class="or">/</span><kbd class=mac>&lt;</kbd></span></div></div>
+<div class="row"><div class="act">קפיצה מילה-מילה<span class="note">מזיז את הסמן מילה שלמה בכל לחיצה במקום אות אחת. נוח לתיקון באמצע משפט בלי עכבר. מוסיפים Shift כדי לסמן מילה אחרי מילה. בעברית ← מתקדם קדימה במשפט ו-→ חוזר אחורה.</span></div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>חץ</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌥</kbd><span class="plus">+</span><kbd class=mac>חץ</kbd></span></div></div>
+<div class="row"><div class="act">מחיקת מילה שלמה</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Backspace</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌥</kbd><span class="plus">+</span><kbd class=mac>Delete</kbd></span></div></div>
+<div class="row"><div class="act">הוספת קישור</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>K</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌘</kbd><span class="plus">+</span><kbd class=mac>K</kbd></span></div></div>
+<div class="row"><div class="act"><span class="star" title="הכי שימושי">★</span>הפעלה/כיבוי מעקב שינויים<span class="note">כשהמעקב פעיל, Word מסמן כל תוספת ומחיקה, ורשום ליד כל שינוי מי עשה אותו. מי שמקבל את המסמך מאשר או דוחה כל שינוי. לפני שליחה ללקוח: סקירה ← קבל/דחה את כל השינויים.</span></div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>E</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌘</kbd><span class="plus">+</span><kbd class=mac>⇧</kbd><span class="plus">+</span><kbd class=mac>E</kbd></span></div></div>
+</section><section class="card sc" id="ppt">
+<div class="sc-head"><span class="sc-ic">📽️</span><div><h3>PowerPoint</h3><p>בניית מצגת והצגה מול קהל</p></div><span class="count">12 קיצורים</span></div>
+<div class="thead"><div>פעולה</div><div>Windows</div><div>Mac</div></div>
+<div class="row"><div class="act">שקופית חדשה</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>M</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌘</kbd><span class="plus">+</span><kbd class=mac>⇧</kbd><span class="plus">+</span><kbd class=mac>N</kbd></span></div></div>
+<div class="row"><div class="act"><span class="star" title="הכי שימושי">★</span>שכפול אובייקט או שקופית</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>D</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌘</kbd><span class="plus">+</span><kbd class=mac>D</kbd></span></div></div>
+<div class="row"><div class="act"><span class="star" title="הכי שימושי">★</span>קיבוץ / ביטול קיבוץ</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>G</kbd><span class="or">/</span><kbd>Ctrl</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>G</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌘</kbd><span class="plus">+</span><kbd class=mac>⌥</kbd><span class="plus">+</span><kbd class=mac>G</kbd><span class="or">/</span><kbd class=mac>⌘</kbd><span class="plus">+</span><kbd class=mac>⌥</kbd><span class="plus">+</span><kbd class=mac>⇧</kbd><span class="plus">+</span><kbd class=mac>G</kbd></span></div></div>
+<div class="row"><div class="act">הזזה עדינה של אובייקט</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Ctrl</kbd><span class="plus">+</span><kbd>חץ</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌥</kbd><span class="plus">+</span><kbd class=mac>חץ</kbd></span></div></div>
+<div class="row"><div class="act">גרירה עם שמירת פרופורציות</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Shift</kbd><span class="plus">+</span><span class="txt">גרירה</span></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⇧</kbd><span class="plus">+</span><span class="txt">גרירה</span></span></div></div>
+<div class="row"><div class="act">גרירה שמשכפלת את האובייקט</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Ctrl</kbd><span class="plus">+</span><span class="txt">גרירה</span></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌥</kbd><span class="plus">+</span><span class="txt">גרירה</span></span></div></div>
+<div class="row"><div class="act"><span class="star" title="הכי שימושי">★</span>הצגה מההתחלה</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>F5</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌘</kbd><span class="plus">+</span><kbd class=mac>⇧</kbd><span class="plus">+</span><kbd class=mac>Return</kbd></span></div></div>
+<div class="row"><div class="act"><span class="star" title="הכי שימושי">★</span>הצגה מהשקופית הנוכחית</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Shift</kbd><span class="plus">+</span><kbd>F5</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌘</kbd><span class="plus">+</span><kbd class=mac>Return</kbd></span></div></div>
+<div class="row"><div class="act">תצוגת מציג (Presenter View)</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Alt</kbd><span class="plus">+</span><kbd>F5</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>⌥</kbd><span class="plus">+</span><kbd class=mac>Return</kbd></span></div></div>
+<div class="row"><div class="act"><span class="star" title="הכי שימושי">★</span>מסך שחור / לבן באמצע הצגה</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>B</kbd><span class="or">/</span><kbd>W</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>B</kbd><span class="or">/</span><kbd class=mac>W</kbd></span></div></div>
+<div class="row"><div class="act">קפיצה לשקופית מסוימת בהצגה</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><span class="txt">מספר</span><span class="plus">+</span><kbd>Enter</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><span class="txt">מספר</span><span class="plus">+</span><kbd class=mac>Return</kbd></span></div></div>
+<div class="row"><div class="act">סיום ההצגה</div>
+<div class="k win"><span class="os">Windows</span><span class="keys" dir="ltr"><kbd>Esc</kbd></span></div>
+<div class="k macc"><span class="os">Mac</span><span class="keys" dir="ltr"><kbd class=mac>Esc</kbd></span></div></div>
+</section>
+
+  <div class="printcta">
+    <p>רוצים את כל זה על דף אחד ליד המחשב?</p>
+    <button class="btn dark" onclick="window.print()">🖨️ להדפסה — דף שליפה A4</button>
+  </div>
+
+  <div class="label en">04 — WATCH OUT</div>
+  <h2>⛔ שימו לב</h2>
+  <div class="card warn mist">
+    <div><b>Ctrl ב-Mac הוא לא Command</b><span>ב-Mac כמעט תמיד לוחצים על <b>⌘</b>. Control משמש רק לחלק מהקיצורים, ומסומן ברשימה בנפרד.</span></div>
+    <div><b>קיצור לא עובד? בודקים שהמקלדת באנגלית</b><span><b>ב-Mac</b> זו הסיבה הכי נפוצה: כשהמקלדת בעברית, הרבה קיצורים ב-Office פשוט לא מגיבים או מפעילים פעולה אחרת. מחליפים לאנגלית עם מקש <b>🌐</b> או <b>⌃ + Space</b> ומנסים שוב. <b>ב-Windows</b> רוב הקיצורים עובדים גם בעברית, אבל קיצורים עם סימנים (כמו <b>;</b> לתאריך ב-Excel) עלולים להיכשל, אז גם שם כדאי לבדוק.</span></div>
+    <div><b>F4 / F5 לא עובדים במחשב נייד</b><span>בהרבה לפטופים צריך ללחוץ גם על <b>Fn</b> כדי שמקשי F יפעלו.</span></div>
+    <div><b>הדבקה רגילה מביאה איתה עיצוב זר</b><span>מעתיקים מאתר או ממייל? משתמשים ב<b>הדבקה כטקסט נקי</b> כדי לא לשבור את עיצוב המסמך.</span></div>
+  </div>
+
+  <div class="label en">05 — CHECKLIST</div>
+  <div class="check">
+    <h3>✅ צ'קליסט לשבוע הקרוב</h3>
+    <ul>
+      <li>✅ הדפסתי את דף השליפה ושמתי ליד המסך</li>
+      <li>✅ בחרתי 3 קיצורים עם ★ לתרגל השבוע</li>
+      <li>✅ נועל את המחשב עם <b>Win + L</b> / <b>⌃⌘Q</b> בכל פעם שאני קם</li>
+      <li>✅ ב-Excel: עובר על נתונים עם <b>Ctrl + חצים</b> במקום גלילה</li>
+      <li>✅ לפני הצגה מול לקוח: יודע להחשיך מסך עם <b>B</b></li>
+    </ul>
+  </div>
+
+  <div class="label en">06 — QUICK TIPS</div>
+  <h2>💡 טיפים מהירים</h2>
+  <div class="card tips">
+    <div class="tip"><span class="i">🔍</span><span>שוכחים קיצור? ב-Office מחזיקים <b>Alt</b> (ב-Windows) ורואים אותיות על כל כפתור בסרגל.</span></div>
+    <div class="tip"><span class="i">🖱️</span><span>מעבירים את העכבר מעל כפתור בסרגל, וב-tooltip מופיע הקיצור שלו.</span></div>
+    <div class="tip"><span class="i">📋</span><span><b>רשימת ההעתקות האחרונות</b> (<b>Win + V</b>) שומרת את כל מה שהעתקתם לאחרונה וחוסכת הרבה הלוך-חזור. ב-Mac היא זמינה רק מ-macOS 26 ומעלה.</span></div>
+    <div class="tip"><span class="i">🤖</span><span>צריכים קיצור שלא ברשימה? שואלים את <b>Copilot</b>: "מה הקיצור ב-Excel ל…".</span></div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h3>שאלות? רעיון לקיצור שחסר כאן?</h3>
+    <p>צוות גבאי AI כאן בשבילכם. כתבו לנו ונשמח לעזור או להוסיף לגיליון הבא.</p>
+    <div class="team">
+      <div><b>עומר</b><a href="mailto:omer@gabaygroup.com" dir="ltr">omer@gabaygroup.com</a></div>
+      <div><b>יובל</b><a href="mailto:yuval@gabaygroup.com" dir="ltr">yuval@gabaygroup.com</a></div>
+      <div><b>מוטי</b><a href="mailto:moti@gabaygroup.com" dir="ltr">moti@gabaygroup.com</a></div>
+    </div>
+    <a class="btn primary" href="mailto:omer@gabaygroup.com;yuval@gabaygroup.com;moti@gabaygroup.com?subject=קיצורי מקלדת - שאלה">✉️ כתבו לצוות גבאי AI</a>
+    <div class="foot-logo"><span class="w"><svg xmlns="http://www.w3.org/2000/svg" viewBox="55.3 85.1 969.2 251.5" fill="currentColor" aria-label="GABAY"><path d="M 122.2 85.1 C 84.7 85.1 55.3 116.2 55.3 156 L 55.3 266.1 C 55.3 305.6 84.7 336.6 122.2 336.6 C 159.7 336.6 189.4 305.6 189.4 266.1 L 189.4 222.7 L 118.8 222.7 L 118.8 253.8 L 159.6 253.8 L 159.6 266.2 C 159.6 287.9 142.8 305.5 122.2 305.5 C 112.2 305.5 103.4 301.7 95.9 294.3 C 88.7 286.3 85.1 276.8 85.1 266.2 L 85.1 156 C 85.1 134.1 101.7 116.2 122.1 116.2 C 142.5 116.2 159.6 134.4 159.6 156 L 159.6 159.4 L 189.4 159.4 L 189.4 156 C 189.4 116.9 159.3 85.1 122.2 85.1 M 330.8 85.1 C 293.3 85.1 263.9 116.2 263.9 156 L 263.9 336.6 L 293.8 336.6 L 293.8 253.8 L 368.3 253.8 L 368.3 336.6 L 398.1 336.6 L 398.1 156 C 398.1 116.9 367.9 85.1 330.8 85.1 M 330.8 116.2 C 351.1 116.2 368.2 134.5 368.2 156 L 368.2 222.7 L 293.7 222.7 L 293.7 156 C 293.7 134.1 310.3 116.2 330.8 116.2 Z M 330.8 116.2 M 748.1 85.1 C 710.6 85.1 681.3 116.2 681.3 156 L 681.3 336.6 L 711.1 336.6 L 711.1 253.8 L 785.6 253.8 L 785.6 336.6 L 815.4 336.6 L 815.4 156 C 815.4 116.9 785.2 85.1 748.1 85.1 M 748.1 116.2 C 768.5 116.2 785.6 134.5 785.6 156 L 785.6 222.7 L 711.1 222.7 L 711.1 156 C 711.1 134.1 727.7 116.2 748.1 116.2 Z M 748.1 116.2 M 606.7 156 C 606.7 116.9 576.6 85.1 539.5 85.1 L 472.6 85.1 L 472.6 336.6 L 539.5 336.6 C 577.2 336.6 606.7 305.6 606.7 266.1 C 606.7 244.4 597.7 224.6 581.7 211.1 C 597.7 197.5 606.7 177.7 606.7 156 M 539.5 195.3 L 502.4 195.3 L 502.4 116.2 L 539.5 116.2 C 559.8 116.2 576.9 134.5 576.9 156 C 576.9 177.6 560.1 195.3 539.5 195.3 Z M 539.5 305.5 L 502.4 305.5 L 502.4 226.4 L 539.5 226.4 C 559.8 226.4 576.9 244.6 576.9 266.2 C 576.9 287.7 560.1 305.5 539.5 305.5 Z M 539.5 305.5 M 1024.5 85.6 L 994.8 85.6 L 994.8 153.1 C 993.7 169.9 985.1 178.7 975.1 188.8 C 969 195 962.7 201.3 958 209.9 C 955.4 205.2 952.2 200.6 948.4 196.4 C 946.1 193.8 943.5 191.4 941 189 C 937.5 185.8 934.3 182.8 931.6 179.3 C 925 170.5 921.6 161 921.1 149.4 L 921.1 85.6 L 891.8 85.6 L 891.8 156.6 C 893 170.3 898.1 183.2 906.6 194.1 C 910.4 199 914.9 203 919.4 206.9 C 922.5 209.7 925.7 212.6 928.5 215.7 C 937.7 225.8 942.9 237.6 942.9 248 L 943.2 251.4 L 943.2 333.5 L 973.1 333.5 L 973.1 247.1 C 973.7 235 977.3 228.6 985 218.7 C 988.4 214.4 992.6 210.6 996.7 207 C 1000.7 203.3 1005 199.6 1008.7 195.1 C 1017.9 184 1023.4 170.2 1024.5 154.9 Z M 1024.5 85.6 "/></svg></span><span>גבאי AI · קבוצת גבאי</span></div>
+  </div>
+</footer>
+</div>
+
+<div class="print-sheet" aria-hidden="true">
+  <div class="ps-head">
+    <div><h1>⌨️ קיצורי מקלדת — דף שליפה</h1><small>Windows | Mac · ★ = הכי שימושי</small></div>
+    <div style="display:flex;gap:8px;align-items:center"><span class="m"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 251 520" fill="currentColor" aria-hidden="true"><path d="M 0.1 395.7 C 2.4 458.8 55 516.8 118.8 519.8 C 192.4 523.4 249.6 468.5 251 394.9 L 251 107.7 C 249.8 73.1 240.4 46.1 212.1 25.3 C 187.6 7.3 157.5 0.3 127.4 0 C 119.5 -0.1 111.1 0.1 103.2 1 C 47.6 7.5 3.6 53.5 0.5 109.8 C 0.2 195.3 0.8 280.7 0.5 366.1 C 0.5 375.9 -0.3 385.8 0.1 395.7 Z M 19.1 236.2 C 45.6 237.8 83.8 228.5 97.3 258.9 C 102.3 270.1 102 284.6 96.3 295.6 C 89.1 309.7 76.5 314.8 62.3 316.5 C 62 316.5 61.6 316.4 61.2 316.4 L 17.9 316.4 L 17.9 236.7 L 19.1 236.1 Z M 17.9 219.1 L 17.9 180.6 C 21 185 23.9 189.7 27.5 193.9 C 34.5 202.4 43.9 209.8 53.5 215.2 C 55.7 216.5 58.6 217.3 60.4 219.1 L 17.9 219.1 Z M 59.3 334.3 C 61.8 334.3 64.2 334.4 66.3 334.6 C 85.7 337.1 100.7 353.8 100.7 374 C 100.7 395.8 83 413.7 61.2 413.7 L 19.6 413.7 C 18.4 408.3 17.7 402.9 17.5 397.4 L 17.9 334.5 L 49.4 334.3 L 59.3 334.3 Z M 151.6 500.2 C 126.2 505.7 100.2 502.7 77.2 490.3 C 54.6 478 35.4 456.3 25.2 431.5 L 61.2 431.5 C 83.5 431.5 102.9 418.6 112.3 399.8 C 114.3 410.1 117.6 420.2 126.3 430 C 135.2 440.2 151 445.3 151.7 460.5 Z M 160 435.7 C 157.4 434 155.4 431.8 153 429.9 C 144.6 423.2 137.9 419.3 132.9 409.1 C 131.2 405.6 128.5 397.3 128.6 393.5 C 128.6 391.9 131.5 390.5 132.7 389.4 C 151.8 371.6 146.4 347 147.5 323.5 L 148 323.2 C 164.9 323.4 181.8 322.8 198.7 323.1 C 199.4 323.1 200 323.4 200.7 323.4 C 201.5 323.5 202.6 322.7 203.5 323.3 L 203.8 355.4 C 203.2 366.7 203.7 377.7 200.1 388.7 C 193.2 409.6 172.4 418.9 160 435.7 Z M 203.8 306 L 147.4 306 C 147.3 287.5 145.5 271.6 153.2 253.2 C 160.4 236 192 235.2 199.1 253.1 C 205.5 269.2 203.8 288.1 203.8 306 Z M 227.5 431.2 C 218.2 459.7 196 483.6 168.1 494.5 C 168.2 484.4 167.5 474.1 167.9 464 C 169.1 439.9 192.6 430.5 206.1 413.3 C 212.7 404.8 216.8 394.6 218.7 384.1 L 234 384.1 C 234 400 232.4 416 227.5 431.2 Z M 234 366.8 L 233.4 367.3 L 221 367.3 C 219.8 366.2 220.8 364.6 220.8 363.2 C 221.4 345 220.9 326.5 220.8 308.3 C 220.7 279.3 226.5 223.2 175.6 223.2 C 138.4 223.2 130.3 260 130.3 278.4 C 130.3 302.6 133.1 327.8 130.3 351.8 C 128.4 368.9 123.8 374 118.6 377.4 C 118.5 377.5 118.4 377.6 118.4 377.5 C 118.4 376.3 118.5 375.2 118.5 374 C 118.5 356.4 110.6 340.7 98.3 330.2 C 96.4 328.3 94.3 326.6 91.7 325.1 C 121.2 307.1 126.9 263.2 103.9 237.6 L 93.1 227.9 L 93.7 226.9 C 100 225.8 106.1 225.3 112.2 223.4 C 132 217.4 144.9 204.5 150.8 184.6 C 156.2 166.5 154.1 147.6 154.5 128.9 L 233.4 128.9 L 234 129.5 L 234 366.8 Z M 199.9 45 C 227.8 50.5 234 87.7 233.6 111.5 L 154.5 111.5 C 154.7 97.5 153.4 82.6 158 69.2 C 164.2 51.2 181.2 41.3 199.9 45 Z M 48.4 44.6 C 74.4 20.6 108.6 13.4 143.2 17.4 C 156 18.9 169.6 22.2 181.1 27.9 C 169.7 30.9 159.2 36.9 151.6 46.1 C 142 57.7 138.1 73.1 137.4 88.1 C 136.4 112.1 138.7 137.2 137.5 161.2 C 136.8 173.6 132.9 191 122.5 198.9 C 122.2 199.2 122.1 199.6 121.5 199.5 L 121.5 116.6 C 121.5 114.2 117 110.6 114.5 110.4 C 103.6 111.1 91.6 109.4 80.8 110.4 C 74.8 110.9 70.7 116.6 73.2 122.4 C 74.1 124.7 77.7 127.5 80.1 127.5 L 103.9 127.5 L 104.4 128 L 104.4 207.1 L 103.9 207.6 C 75.6 212.7 47.8 196.1 33.1 172.6 C 8.3 132.7 13.5 76.9 48.4 44.6 Z M 48.4 44.6 "/></svg></span><span class="w"><svg xmlns="http://www.w3.org/2000/svg" viewBox="55.3 85.1 969.2 251.5" fill="currentColor" aria-label="GABAY"><path d="M 122.2 85.1 C 84.7 85.1 55.3 116.2 55.3 156 L 55.3 266.1 C 55.3 305.6 84.7 336.6 122.2 336.6 C 159.7 336.6 189.4 305.6 189.4 266.1 L 189.4 222.7 L 118.8 222.7 L 118.8 253.8 L 159.6 253.8 L 159.6 266.2 C 159.6 287.9 142.8 305.5 122.2 305.5 C 112.2 305.5 103.4 301.7 95.9 294.3 C 88.7 286.3 85.1 276.8 85.1 266.2 L 85.1 156 C 85.1 134.1 101.7 116.2 122.1 116.2 C 142.5 116.2 159.6 134.4 159.6 156 L 159.6 159.4 L 189.4 159.4 L 189.4 156 C 189.4 116.9 159.3 85.1 122.2 85.1 M 330.8 85.1 C 293.3 85.1 263.9 116.2 263.9 156 L 263.9 336.6 L 293.8 336.6 L 293.8 253.8 L 368.3 253.8 L 368.3 336.6 L 398.1 336.6 L 398.1 156 C 398.1 116.9 367.9 85.1 330.8 85.1 M 330.8 116.2 C 351.1 116.2 368.2 134.5 368.2 156 L 368.2 222.7 L 293.7 222.7 L 293.7 156 C 293.7 134.1 310.3 116.2 330.8 116.2 Z M 330.8 116.2 M 748.1 85.1 C 710.6 85.1 681.3 116.2 681.3 156 L 681.3 336.6 L 711.1 336.6 L 711.1 253.8 L 785.6 253.8 L 785.6 336.6 L 815.4 336.6 L 815.4 156 C 815.4 116.9 785.2 85.1 748.1 85.1 M 748.1 116.2 C 768.5 116.2 785.6 134.5 785.6 156 L 785.6 222.7 L 711.1 222.7 L 711.1 156 C 711.1 134.1 727.7 116.2 748.1 116.2 Z M 748.1 116.2 M 606.7 156 C 606.7 116.9 576.6 85.1 539.5 85.1 L 472.6 85.1 L 472.6 336.6 L 539.5 336.6 C 577.2 336.6 606.7 305.6 606.7 266.1 C 606.7 244.4 597.7 224.6 581.7 211.1 C 597.7 197.5 606.7 177.7 606.7 156 M 539.5 195.3 L 502.4 195.3 L 502.4 116.2 L 539.5 116.2 C 559.8 116.2 576.9 134.5 576.9 156 C 576.9 177.6 560.1 195.3 539.5 195.3 Z M 539.5 305.5 L 502.4 305.5 L 502.4 226.4 L 539.5 226.4 C 559.8 226.4 576.9 244.6 576.9 266.2 C 576.9 287.7 560.1 305.5 539.5 305.5 Z M 539.5 305.5 M 1024.5 85.6 L 994.8 85.6 L 994.8 153.1 C 993.7 169.9 985.1 178.7 975.1 188.8 C 969 195 962.7 201.3 958 209.9 C 955.4 205.2 952.2 200.6 948.4 196.4 C 946.1 193.8 943.5 191.4 941 189 C 937.5 185.8 934.3 182.8 931.6 179.3 C 925 170.5 921.6 161 921.1 149.4 L 921.1 85.6 L 891.8 85.6 L 891.8 156.6 C 893 170.3 898.1 183.2 906.6 194.1 C 910.4 199 914.9 203 919.4 206.9 C 922.5 209.7 925.7 212.6 928.5 215.7 C 937.7 225.8 942.9 237.6 942.9 248 L 943.2 251.4 L 943.2 333.5 L 973.1 333.5 L 973.1 247.1 C 973.7 235 977.3 228.6 985 218.7 C 988.4 214.4 992.6 210.6 996.7 207 C 1000.7 203.3 1005 199.6 1008.7 195.1 C 1017.9 184 1023.4 170.2 1024.5 154.9 Z M 1024.5 85.6 "/></svg></span></div>
+  </div>
+  <p class="ps-legend">⌘ Command · ⌥ Option · ⇧ Shift · ⌃ Control · במחשב נייד ייתכן שצריך Fn עם מקשי F · <b>קיצור לא עובד? מעבירים את המקלדת לאנגלית</b> (בעיקר ב-Mac)</p>
+  <div class="pcols"><div class="pcol"><div class="pbox"><h4>⌨️ כללי</h4><table><thead><tr><th>פעולה</th><th>Windows</th><th>Mac</th></tr></thead><tbody><tr><td class="pa">העתקה / גזירה / הדבקה</td><td class="pw" dir="ltr">Ctrl + C / X / V</td><td class="pm" dir="ltr">⌘ + C / X / V</td></tr><tr><td class="pa">★ הדבקה כטקסט נקי (בלי העיצוב של המקור)</td><td class="pw" dir="ltr">Ctrl + Shift + V</td><td class="pm" dir="ltr">⌘ + ⌥ + ⇧ + V</td></tr><tr><td class="pa">ביטול פעולה / ביצוע מחדש</td><td class="pw" dir="ltr">Ctrl + Z / Y</td><td class="pm" dir="ltr">⌘ + Z / ⌘ + ⇧ + Z</td></tr><tr><td class="pa">★ רשימת ההעתקות האחרונות</td><td class="pw" dir="ltr">Win + V</td><td class="pm" dir="ltr">⌘ + Space ואז ⌘ + 4 (macOS 26+)</td></tr><tr><td class="pa">החלפת שפת מקלדת עברית/אנגלית</td><td class="pw" dir="ltr">Alt + Shift</td><td class="pm" dir="ltr">🌐 / ⌃ + Space</td></tr><tr><td class="pa">מעבר בין חלונות פתוחים</td><td class="pw" dir="ltr">Alt + Tab</td><td class="pm" dir="ltr">⌘ + Tab</td></tr><tr><td class="pa">★ צילום מסך של אזור נבחר</td><td class="pw" dir="ltr">Win + Shift + S</td><td class="pm" dir="ltr">⌘ + ⇧ + 4</td></tr><tr><td class="pa">★ נעילת המחשב כשקמים מהשולחן</td><td class="pw" dir="ltr">Win + L</td><td class="pm" dir="ltr">⌃ + ⌘ + Q</td></tr><tr><td class="pa">חיפוש ופתיחת תוכנה או קובץ</td><td class="pw" dir="ltr">Win</td><td class="pm" dir="ltr">⌘ + Space</td></tr><tr><td class="pa">חיפוש מילה בדף או במסמך</td><td class="pw" dir="ltr">Ctrl + F</td><td class="pm" dir="ltr">⌘ + F</td></tr><tr><td class="pa">★ פתיחה מחדש של לשונית שנסגרה בדפדפן</td><td class="pw" dir="ltr">Ctrl + Shift + T</td><td class="pm" dir="ltr">⌘ + ⇧ + T</td></tr><tr><td class="pa">סגירת חלון או לשונית</td><td class="pw" dir="ltr">Ctrl + W</td><td class="pm" dir="ltr">⌘ + W</td></tr><tr><td class="pa">הצגת שולחן העבודה</td><td class="pw" dir="ltr">Win + D</td><td class="pm" dir="ltr">⌘ + F3</td></tr><tr><td class="pa">לוח אימוג&#x27;י</td><td class="pw" dir="ltr">Win + .</td><td class="pm" dir="ltr">⌃ + ⌘ + Space</td></tr></tbody></table></div><div class="pbox"><h4>📊 Excel</h4><table><thead><tr><th>פעולה</th><th>Windows</th><th>Mac</th></tr></thead><tbody><tr><td class="pa">★ קפיצה לקצה הנתונים</td><td class="pw" dir="ltr">Ctrl + חץ</td><td class="pm" dir="ltr">⌘ + חץ</td></tr><tr><td class="pa">★ בחירה עד קצה הנתונים</td><td class="pw" dir="ltr">Ctrl + Shift + חץ</td><td class="pm" dir="ltr">⌘ + ⇧ + חץ</td></tr><tr><td class="pa">עריכת התא הנוכחי</td><td class="pw" dir="ltr">F2</td><td class="pm" dir="ltr">⌃ + U</td></tr><tr><td class="pa">★ קיבוע הפניה בנוסחה ($A$1)</td><td class="pw" dir="ltr">F4</td><td class="pm" dir="ltr">⌘ + T</td></tr><tr><td class="pa">★ סכום אוטומטי (AutoSum)</td><td class="pw" dir="ltr">Alt + =</td><td class="pm" dir="ltr">⌘ + ⇧ + T</td></tr><tr><td class="pa">הפיכת טווח לטבלה</td><td class="pw" dir="ltr">Ctrl + T</td><td class="pm" dir="ltr">⌃ + T</td></tr><tr><td class="pa">★ הפעלה/כיבוי של סינון</td><td class="pw" dir="ltr">Ctrl + Shift + L</td><td class="pm" dir="ltr">⌘ + ⇧ + F</td></tr><tr><td class="pa">עיצוב תאים</td><td class="pw" dir="ltr">Ctrl + 1</td><td class="pm" dir="ltr">⌘ + 1</td></tr><tr><td class="pa">מילוי למטה מהתא שמעל</td><td class="pw" dir="ltr">Ctrl + D</td><td class="pm" dir="ltr">⌘ + D</td></tr><tr><td class="pa">★ מילוי מהיר — Flash Fill</td><td class="pw" dir="ltr">Ctrl + E</td><td class="pm" dir="ltr">⌃ + E</td></tr><tr><td class="pa">★ הדבקה מיוחדת (ערכים בלבד וכו&#x27;)</td><td class="pw" dir="ltr">Ctrl + Alt + V</td><td class="pm" dir="ltr">⌃ + ⌘ + V</td></tr><tr><td class="pa">ירידת שורה בתוך תא</td><td class="pw" dir="ltr">Alt + Enter</td><td class="pm" dir="ltr">⌃ + ⌥ + Return</td></tr><tr><td class="pa">תאריך של היום</td><td class="pw" dir="ltr">Ctrl + ;</td><td class="pm" dir="ltr">⌃ + ;</td></tr><tr><td class="pa">בחירת שורה / עמודה שלמה</td><td class="pw" dir="ltr">Shift + Space / Ctrl + Space</td><td class="pm" dir="ltr">⇧ + Space / לחיצה על אות העמודה</td></tr><tr><td class="pa">מעבר בין גיליונות</td><td class="pw" dir="ltr">Ctrl + PgDn / Ctrl + PgUp</td><td class="pm" dir="ltr">⌃ + fn + ↓ / ⌃ + fn + ↑</td></tr><tr><td class="pa">הצגת נוסחאות במקום תוצאות</td><td class="pw" dir="ltr">Ctrl + `</td><td class="pm" dir="ltr">⌃ + `</td></tr></tbody></table></div></div><div class="pcol"><div class="pbox"><h4>📝 Word</h4><table><thead><tr><th>פעולה</th><th>Windows</th><th>Mac</th></tr></thead><tbody><tr><td class="pa">מודגש / נטוי / קו תחתון</td><td class="pw" dir="ltr">Ctrl + B / I / U</td><td class="pm" dir="ltr">⌘ + B / I / U</td></tr><tr><td class="pa">★ כותרת 1 / 2 / 3</td><td class="pw" dir="ltr">Ctrl + Alt + 1 / 2 / 3</td><td class="pm" dir="ltr">⌘ + ⌥ + 1 / 2 / 3</td></tr><tr><td class="pa">★ ניקוי עיצוב מהטקסט המסומן</td><td class="pw" dir="ltr">Ctrl + Space</td><td class="pm" dir="rtl">בסרגל: בית ← ניקוי כל העיצוב</td></tr><tr><td class="pa">★ העתקת עיצוב / הדבקת עיצוב</td><td class="pw" dir="ltr">Ctrl + Shift + C / V</td><td class="pm" dir="ltr">⌘ + ⇧ + C / V</td></tr><tr><td class="pa">★ חיפוש והחלפה</td><td class="pw" dir="ltr">Ctrl + H</td><td class="pm" dir="ltr">⌃ + H</td></tr><tr><td class="pa">מעבר לעמוד חדש (מעבר עמוד)</td><td class="pw" dir="ltr">Ctrl + Enter</td><td class="pm" dir="ltr">⌘ + Return</td></tr><tr><td class="pa">יישור לימין / למרכז / לשמאל</td><td class="pw" dir="ltr">Ctrl + R / E / L</td><td class="pm" dir="ltr">⌘ + R / E / L</td></tr><tr><td class="pa">★ כיוון פסקה ימין-לשמאל / שמאל-לימין</td><td class="pw" dir="ltr">Ctrl + Shift ימני / Ctrl + Shift שמאלי</td><td class="pm" dir="rtl">בסרגל: כפתורי כיוון טקסט</td></tr><tr><td class="pa">הגדלה / הקטנה של גודל הגופן</td><td class="pw" dir="ltr">Ctrl + Shift + &gt; / &lt;</td><td class="pm" dir="ltr">⌘ + ⇧ + &gt; / &lt;</td></tr><tr><td class="pa">קפיצה מילה-מילה</td><td class="pw" dir="ltr">Ctrl + חץ</td><td class="pm" dir="ltr">⌥ + חץ</td></tr><tr><td class="pa">מחיקת מילה שלמה</td><td class="pw" dir="ltr">Ctrl + Backspace</td><td class="pm" dir="ltr">⌥ + Delete</td></tr><tr><td class="pa">הוספת קישור</td><td class="pw" dir="ltr">Ctrl + K</td><td class="pm" dir="ltr">⌘ + K</td></tr><tr><td class="pa">★ הפעלה/כיבוי מעקב שינויים</td><td class="pw" dir="ltr">Ctrl + Shift + E</td><td class="pm" dir="ltr">⌘ + ⇧ + E</td></tr></tbody></table></div><div class="pbox"><h4>📽️ PowerPoint</h4><table><thead><tr><th>פעולה</th><th>Windows</th><th>Mac</th></tr></thead><tbody><tr><td class="pa">שקופית חדשה</td><td class="pw" dir="ltr">Ctrl + M</td><td class="pm" dir="ltr">⌘ + ⇧ + N</td></tr><tr><td class="pa">★ שכפול אובייקט או שקופית</td><td class="pw" dir="ltr">Ctrl + D</td><td class="pm" dir="ltr">⌘ + D</td></tr><tr><td class="pa">★ קיבוץ / ביטול קיבוץ</td><td class="pw" dir="ltr">Ctrl + G / Ctrl + Shift + G</td><td class="pm" dir="ltr">⌘ + ⌥ + G / ⌘ + ⌥ + ⇧ + G</td></tr><tr><td class="pa">הזזה עדינה של אובייקט</td><td class="pw" dir="ltr">Ctrl + חץ</td><td class="pm" dir="ltr">⌥ + חץ</td></tr><tr><td class="pa">גרירה עם שמירת פרופורציות</td><td class="pw" dir="ltr">Shift + גרירה</td><td class="pm" dir="ltr">⇧ + גרירה</td></tr><tr><td class="pa">גרירה שמשכפלת את האובייקט</td><td class="pw" dir="ltr">Ctrl + גרירה</td><td class="pm" dir="ltr">⌥ + גרירה</td></tr><tr><td class="pa">★ הצגה מההתחלה</td><td class="pw" dir="ltr">F5</td><td class="pm" dir="ltr">⌘ + ⇧ + Return</td></tr><tr><td class="pa">★ הצגה מהשקופית הנוכחית</td><td class="pw" dir="ltr">Shift + F5</td><td class="pm" dir="ltr">⌘ + Return</td></tr><tr><td class="pa">תצוגת מציג (Presenter View)</td><td class="pw" dir="ltr">Alt + F5</td><td class="pm" dir="ltr">⌥ + Return</td></tr><tr><td class="pa">★ מסך שחור / לבן באמצע הצגה</td><td class="pw" dir="ltr">B / W</td><td class="pm" dir="ltr">B / W</td></tr><tr><td class="pa">קפיצה לשקופית מסוימת בהצגה</td><td class="pw" dir="rtl">מספר + Enter</td><td class="pm" dir="rtl">מספר + Return</td></tr><tr><td class="pa">סיום ההצגה</td><td class="pw" dir="ltr">Esc</td><td class="pm" dir="ltr">Esc</td></tr></tbody></table></div></div></div>
+  <div class="ps-foot">גבאי AI · שאלות: omer@ · yuval@ · moti@gabaygroup.com</div>
+</div>
+</body>
+</html>
